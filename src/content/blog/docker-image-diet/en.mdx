@@ -3,6 +3,7 @@ title: "Halving Docker Images and Cutting Rebuilds to a Fifth: Dependency Cleanu
 description: Dropping build tools from the runtime image and adding a layer cache to GitHub Actions took six images from 1.8GB to 860MB and their combined rebuild time from 767s to 160s
 category: dev
 date: 2026-10-29
+updated: 2026-12-04
 ---
 
 import layers from './assets/layers-en.svg?url';
@@ -11,6 +12,8 @@ import cache from './assets/cache-en.svg?url';
 At work we build six apps in a bun monorepo: an API server, two background workers and three frontends. GitHub Actions builds the Docker images and pushes them to AWS ECR, and EKS pulls them to run.
 
 At some point people started saying deploys were slow. Each image was 250 to 370MB compressed, and changing a single line of code meant a two to three minute build per app. Two fixes halved the images and cut rebuild time to a fifth.
+
+This post also appears, in Korean, on [my company's tech blog](https://techblog.unitblack.co.kr/posts/docker-image-slim-cache/).
 
 | | Before | After | |
 |---|---|---|---|
@@ -60,6 +63,8 @@ The node_modules layer in dive was full of packages that are only needed at buil
 - **We copied the build node_modules wholesale.** The builder stage ran `bun install` for everything, built the app, and the runtime stage then did a plain `COPY` of that node_modules. We had a multi-stage build, and the dev dependencies came along anyway.
 - **Build-only packages were listed under `dependencies`.** Capacitor and the Prisma CLI are used only at build time, but they were declared as `dependencies` rather than `devDependencies`, so a production-only install still pulled them in.
 
+The API server is bundled with `bun build`, but node_modules could not leave the runtime image entirely. The OpenTelemetry instrumentation packages have to intercept `require()` at runtime, so they are kept out of the bundle. The goal became keeping only the packages production needs.
+
 ### Installing runtime dependencies separately
 
 A stage holding only the root and workspace package.json files plus bun.lock installs the runtime dependencies on their own, and only that node_modules goes into the runtime image.
@@ -87,6 +92,8 @@ CMD ["bun", "dist/main.js"]
 | `--omit=peer` | Skip automatic peer installs (such as the Prisma CLI that `@prisma/client` pulls in as a peer) |
 | `--ignore-scripts` | Skip install scripts |
 | `--linker hoisted` | Keep the hoisted layout we already had, so paths do not move |
+
+`--linker hoisted` is spelled out because this stage does not copy bunfig.toml. Without it, the `configVersion` in bun.lock picks the linker, and if that turns out to be isolated, the root node_modules holds only the `.bun` store and the packages go missing when copied into the runtime image.
 
 Two of these flags deserve care. With `--ignore-scripts` on, check that packages relying on a postinstall step, such as Prisma client generation, still work. Copying only the root node_modules is also only safe because the app is bundled with `bun build`; an unbundled app may need `apps/<app>/node_modules` as well.
 
@@ -179,7 +186,7 @@ I evaluated two more options. Both would save more, but they bring more to look 
 
 **Keeping only the modules actually used.** The API server is bundled with `bun build`, so only a handful of packages are loaded at runtime. Scraping `require` and `import` calls out of the bundle with a regex and collecting their transitive dependencies yields about 47 packages, and copying only those brings the image down to 84MB (-68%). The catch is dynamic imports. A `require(someVariable)` whose name is decided at runtime is invisible to the regex, and the first time that feature runs you get a runtime error. Making this safe means re-collecting on every dependency change and actually exercising every dynamically loaded feature, so I shelved it.
 
-**A distroless base image.** A base with no shell, no apt and no basic utilities. For `oven/bun:1.4.4`, compressed, the default is 104MB, slim is 84MB and distroless is 58MB. Fewer packages inside also means fewer packages to audit. In exchange you cannot `sh` into the container, so debugging moves to `kubectl debug` ephemeral containers, and any probe or entrypoint script that runs under `sh` has to be rewritten. You also have to check for packages that need native libraries such as OpenSSL. Moving to slim was enough, so I did not go this far.
+**A distroless base image.** A base with no shell, no apt and no basic utilities. For `oven/bun:1.4.4`, compressed, the default is 104MB, slim is 84MB and distroless is 58MB. Putting the trimmed-modules API server image on distroless took it from 84MB to 59MB. Fewer packages inside also means fewer packages to audit. In exchange you cannot `sh` into the container, so debugging moves to `kubectl debug` ephemeral containers, and any probe or entrypoint script that runs under `sh` has to be rewritten. You also have to check for packages that need native libraries such as OpenSSL. Moving to slim was enough, so I did not go this far.
 
 ## Summary
 
