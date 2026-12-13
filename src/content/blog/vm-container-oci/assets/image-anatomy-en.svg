@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 300" role="img" aria-label="Inside a Docker image. In the Dockerfile, FROM becomes the base layers, COPY a layer with my code, RUN a layer with installed parts, and CMD the run settings (config). The manifest lists the config and each layer by its sha256 fingerprint." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <text x="14" y="22" font-size="13" font-weight="700" text-anchor="start" fill="#c9d1d9">Dockerfile</text>
+  <text x="290" y="22" font-size="13" font-weight="700" text-anchor="start" fill="#c9d1d9">What it becomes in the image</text>
+  <text x="546" y="22" font-size="13" font-weight="700" text-anchor="start" fill="#c9d1d9">manifest</text>
+  <text x="612" y="22" font-size="11" text-anchor="start" fill="#8b949e">(the list)</text>
+  <rect x="14" y="36" width="230" height="212" rx="6" fill="#161b22" stroke="#444c56"/>
+  <rect x="546" y="36" width="208" height="212" rx="6" fill="#161b22" stroke="#444c56"/>
+  <text x="26" y="66" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#c9d1d9">FROM python:3.12-slim</text>
+  <path d="M246,62 L284,62" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M284,62 L277.7,65.0 L277.7,59.0 Z" fill="#8b949e"/>
+  <rect x="290" y="40" width="210" height="44" rx="6" fill="#132339" stroke="#58a6ff"/>
+  <text x="302" y="59" font-size="12" font-weight="700" text-anchor="start" fill="#c9d1d9">Layer ① base</text>
+  <text x="302" y="75" font-size="10" text-anchor="start" fill="#8b949e">Linux + Python · really several layers</text>
+  <path d="M500,62 H546" stroke="#444c56" stroke-dasharray="3 3"/>
+  <text x="558" y="59" font-size="10" text-anchor="start" fill="#8b949e">layer 1</text>
+  <text x="558" y="74" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#58a6ff">sha256:9c2e41…</text>
+  <text x="26" y="118" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#c9d1d9">COPY . /app</text>
+  <path d="M246,114 L284,114" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M284,114 L277.7,117.0 L277.7,111.0 Z" fill="#8b949e"/>
+  <rect x="290" y="92" width="210" height="44" rx="6" fill="#132339" stroke="#58a6ff"/>
+  <text x="302" y="111" font-size="12" font-weight="700" text-anchor="start" fill="#c9d1d9">Layer ② my code</text>
+  <text x="302" y="127" font-size="10" text-anchor="start" fill="#8b949e">the copied files</text>
+  <path d="M500,114 H546" stroke="#444c56" stroke-dasharray="3 3"/>
+  <text x="558" y="111" font-size="10" text-anchor="start" fill="#8b949e">layer 2</text>
+  <text x="558" y="126" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#58a6ff">sha256:4d7b0a…</text>
+  <text x="26" y="170" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#c9d1d9">RUN pip install …</text>
+  <path d="M246,166 L284,166" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M284,166 L277.7,169.0 L277.7,163.0 Z" fill="#8b949e"/>
+  <rect x="290" y="144" width="210" height="44" rx="6" fill="#132339" stroke="#58a6ff"/>
+  <text x="302" y="163" font-size="12" font-weight="700" text-anchor="start" fill="#c9d1d9">Layer ③ installed parts</text>
+  <text x="302" y="179" font-size="10" text-anchor="start" fill="#8b949e">libraries pip installed</text>
+  <path d="M500,166 H546" stroke="#444c56" stroke-dasharray="3 3"/>
+  <text x="558" y="163" font-size="10" text-anchor="start" fill="#8b949e">layer 3</text>
+  <text x="558" y="178" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#58a6ff">sha256:e18f5c…</text>
+  <text x="26" y="222" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#c9d1d9">CMD ["python", …]</text>
+  <path d="M246,218 L284,218" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M284,218 L277.7,221.0 L277.7,215.0 Z" fill="#8b949e"/>
+  <rect x="290" y="196" width="210" height="44" rx="6" fill="#2e2614" stroke="#d29922"/>
+  <text x="302" y="215" font-size="12" font-weight="700" text-anchor="start" fill="#c9d1d9">config (settings)</text>
+  <text x="302" y="231" font-size="10" text-anchor="start" fill="#8b949e">command, env vars… · not a layer</text>
+  <path d="M500,218 H546" stroke="#444c56" stroke-dasharray="3 3"/>
+  <text x="558" y="215" font-size="10" text-anchor="start" fill="#8b949e">config</text>
+  <text x="558" y="230" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#d29922">sha256:3f1a77…</text>
+  <text x="14" y="268" font-size="11" text-anchor="start" fill="#8b949e">Every piece is named by a fingerprint (sha256) computed from its contents. Change one character and it changes.</text>
+  <text x="14" y="286" font-size="11" text-anchor="start" fill="#8b949e">If the receiver already has a layer with that fingerprint, it isn't downloaded again. (Fingerprints are examples.)</text>
+</svg>

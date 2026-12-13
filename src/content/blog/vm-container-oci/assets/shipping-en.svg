@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 250" role="img" aria-label="Before and after shipping containers. Before 1956, sacks, barrels and odd-sized crates were loaded by hand one at a time, taking days. After containers, boxes of one standard size stack neatly and cranes move them without knowing what's inside." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <text x="14" y="22" font-size="13" font-weight="700" text-anchor="start" fill="#f85149">Before 1956</text>
+  <text x="430" y="22" font-size="13" font-weight="700" text-anchor="start" fill="#56d3a3">After standard containers</text>
+  <path d="M14,150 H338 L314,180 H38 Z" fill="#30363d" stroke="#444c56" stroke-width="1.5"/>
+  <ellipse cx="70" cy="128" rx="30" ry="22" fill="#3d2e1a" stroke="#d29922" stroke-width="1.8"/>
+  <path d="M58,108 q12,-8 24,0" fill="none" stroke="#d29922" stroke-width="1.8"/>
+  <text x="70" y="132" font-size="10" text-anchor="middle" fill="#8b949e">sack</text>
+  <rect x="112" y="92" width="40" height="58" rx="10" fill="#2e2210" stroke="#d29922" stroke-width="1.8"/>
+  <path d="M112,108 H152 M112,134 H152" stroke="#d29922" stroke-width="1.2"/>
+  <text x="132" y="124" font-size="10" text-anchor="middle" fill="#8b949e">barrel</text>
+  <rect x="164" y="116" width="54" height="34" rx="3" fill="#2a2a2a" stroke="#8b949e"/>
+  <rect x="176" y="80" width="36" height="36" rx="3" fill="#2a2a2a" stroke="#8b949e"/>
+  <text x="191" y="136" font-size="10" text-anchor="middle" fill="#8b949e">crate</text>
+  <ellipse cx="262" cy="134" rx="34" ry="16" fill="#3d2e1a" stroke="#d29922" stroke-width="1.8"/>
+  <rect x="244" y="86" width="30" height="30" rx="3" fill="#2a2a2a" stroke="#8b949e"/>
+  <circle cx="294.0" cy="80" r="2.2" fill="#f85149"/>
+  <circle cx="306.0" cy="80" r="2.2" fill="#f85149"/>
+  <path d="M296.0,88.0 Q300,84.0 304.0,88.0" fill="none" stroke="#f85149" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M311.0,75.0 q2,4 0,6 q-2,-2 0,-6" fill="#58a6ff"/>
+  <text x="14" y="206" font-size="12" text-anchor="start" fill="#c9d1d9">Every shape different: by hand, one at a time, for days</text>
+  <path d="M430,150 H754 L730,180 H454 Z" fill="#30363d" stroke="#444c56" stroke-width="1.5"/>
+  <rect x="452" y="114" width="66" height="34" rx="3" fill="#132339" stroke="#58a6ff"/>
+  <path d="M468,119 V143 M485,119 V143 M502,119 V143" stroke="#58a6ff" stroke-opacity="0.5"/>
+  <rect x="522" y="114" width="66" height="34" rx="3" fill="#14302a" stroke="#56d3a3"/>
+  <path d="M538,119 V143 M555,119 V143 M572,119 V143" stroke="#56d3a3" stroke-opacity="0.5"/>
+  <rect x="592" y="114" width="66" height="34" rx="3" fill="#251a3a" stroke="#bc8cff"/>
+  <path d="M608,119 V143 M625,119 V143 M642,119 V143" stroke="#bc8cff" stroke-opacity="0.5"/>
+  <rect x="662" y="114" width="66" height="34" rx="3" fill="#3d1f1f" stroke="#f85149"/>
+  <path d="M678,119 V143 M695,119 V143 M712,119 V143" stroke="#f85149" stroke-opacity="0.5"/>
+  <rect x="452" y="76" width="66" height="34" rx="3" fill="#2e2614" stroke="#d29922"/>
+  <path d="M468,81 V105 M485,81 V105 M502,81 V105" stroke="#d29922" stroke-opacity="0.5"/>
+  <rect x="522" y="76" width="66" height="34" rx="3" fill="#132339" stroke="#58a6ff"/>
+  <path d="M538,81 V105 M555,81 V105 M572,81 V105" stroke="#58a6ff" stroke-opacity="0.5"/>
+  <rect x="592" y="76" width="66" height="34" rx="3" fill="#14302a" stroke="#56d3a3"/>
+  <path d="M608,81 V105 M625,81 V105 M642,81 V105" stroke="#56d3a3" stroke-opacity="0.5"/>
+  <rect x="662" y="76" width="66" height="34" rx="3" fill="#251a3a" stroke="#bc8cff"/>
+  <path d="M678,81 V105 M695,81 V105 M712,81 V105" stroke="#bc8cff" stroke-opacity="0.5"/>
+  <circle cx="585.4" cy="54" r="2.4200000000000004" fill="#56d3a3"/>
+  <circle cx="598.6" cy="54" r="2.4200000000000004" fill="#56d3a3"/>
+  <path d="M587.6,59.5 Q592,63.9 596.4,59.5" fill="none" stroke="#56d3a3" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="581.0" cy="59.5" r="2.64" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="603.0" cy="59.5" r="2.64" fill="#ff7b9c" fill-opacity="0.45"/>
+  <text x="430" y="206" font-size="12" text-anchor="start" fill="#c9d1d9">Same size every time: a crane moves it, contents unknown</text>
+  <path d="M348,100 L418,100" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M418,100 L411.7,103.0 L411.7,97.0 Z" fill="#8b949e"/>
+</svg>

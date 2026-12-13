@@ -1,0 +1,213 @@
+---
+title: "VM, 도커 이미지, OCI: 프로그램을 통째로 옮기려는 60년"
+description: '"내 컴퓨터에선 되는데요"를 없애려고 컴퓨터를 흉내 내다가, 칸막이를 치다가, 포장 규격을 정하기까지'
+category: dev
+date: 2026-12-13
+---
+
+import diagram from './assets/vm-vs-container.svg?url';
+import glance from './assets/at-a-glance.svg?url';
+import timeline from './assets/timeline.svg?url';
+import anatomy from './assets/image-anatomy.svg?url';
+import ociflow from './assets/oci-flow.svg?url';
+import works from './assets/works.svg?url';
+import shipping from './assets/shipping.svg?url';
+import nscg from './assets/ns-cgroups.svg?url';
+import attach from './assets/oci-attach.svg?url';
+import nesting from './assets/nesting.svg?url';
+import weight from './assets/weight.svg?url';
+
+개발하다 보면 VM, 도커, 컨테이너, 이미지, OCI 같은 말을 매일 듣습니다. 개발자끼리는 당연하게 쓰는 말이지만 개발을 안 하는 사람에게는 뭐가 뭔지 알기 어렵습니다. 그런데 우리가 매일 쓰는 앱과 웹 서비스 상당수가 이 위에서 돌아갑니다. 문득 개발을 하지 않는 분들도 이 정도는 알아 두면 좋겠다 싶어서 정리해 봤습니다.
+
+막상 쓰려고 보니 저도 도커는 매일 쓰면서 "그래서 VM이랑 뭐가 다른데?", "OCI는 또 뭔데?"라고 물으면 대답이 버벅거리더군요. 그래서 이것들이 **왜** 생겼는지 순서대로 따라가 봤습니다.
+
+먼저 결론부터 적으면 이렇습니다.
+
+<img class="diagram" src={glance} alt="한눈에 보는 네 가지. VM: 컴퓨터를 소프트웨어로 통째로 하나 더 만든다, 1960년대 메인프레임에서 시작해 PC는 1999년. 컨테이너: 컴퓨터는 하나, 운영체제 안에 칸막이만 친다, 1979년 chroot부터 조금씩. 도커 이미지: 칸막이 안에 넣을 짐을 싸는 방법, 2013년. OCI: 그 짐 싸는 방법을 회사 하나가 아니라 업계 표준으로, 2015년." width="768" height="356" />
+
+60년을 한 줄로 늘어놓으면 이렇습니다.
+
+<img class="diagram" src={timeline} alt="VM, 컨테이너, 포장·표준의 60년 연표. VM: 1967 CP-40, 1972 VM/370, 1999 VMware, 2005 VT-x, 2006 EC2, 2007 KVM, 2018 Firecracker. 컨테이너: 1979 chroot, 2000 jail, 2002 namespaces, 2008 cgroups·LXC. 포장과 표준: 2013 도커, 2014 rkt, 2015 OCI 출범, 2017 OCI 1.0, 2022 쿠버네티스 도커심 제거, 2024 OCI 1.1." width="768" height="300" />
+
+## 시작: "내 컴퓨터에선 되는데요"
+
+프로그램은 혼자 돌지 않습니다. 운영체제 위에서, 그 운영체제에 깔린 여러 부품(라이브러리)과 설정에 기대서 돕니다. 요리로 치면 레시피(코드)만 있다고 같은 맛이 나지 않는 것과 비슷합니다. 주방(운영체제), 도구와 재료(라이브러리), 불 세기(설정)까지 맞아야 합니다.
+
+그래서 개발자 노트북에서는 잘 돌던 프로그램이 서버에 올리면 안 돌곤 합니다. 서버에 깔린 파이썬 버전이 다르거나, 노트북에는 우연히 깔려 있던 라이브러리가 서버에는 없거나 하는 식입니다. 개발자들 사이에서 오래된 농담인 "내 컴퓨터에선 되는데요(It works on my machine)"가 여기서 나옵니다.
+
+<img class="diagram" src={works} alt="내 컴퓨터에선 되는데요. 내 노트북: 앱 코드, 파이썬 3.12, 라이브러리 A·B가 있어 잘 돈다. 서버: 같은 앱 코드를 복사했지만 파이썬 3.8이고 라이브러리 B가 없어서 안 돈다." width="768" height="300" />
+
+해결책은 단순하게 생각하면 하나입니다. **프로그램만 옮기지 말고 프로그램이 도는 환경까지 통째로 옮기자.** 지난 60년은 이 "통째로"를 얼마나 가볍게 할 수 있는지를 다듬어 온 역사입니다.
+
+## 1단계: 컴퓨터를 통째로 흉내 내자 (VM)
+
+### 비싼 컴퓨터를 나눠 쓰려고
+
+VM(Virtual Machine, 가상 머신)은 생각보다 오래됐습니다. 1960년대 IBM 메인프레임에서 시작했습니다. 당시 컴퓨터는 방 하나를 차지하고 값이 어마어마해서 여러 사람이 나눠 써야 했습니다. IBM은 1967년 [CP-40](https://en.wikipedia.org/wiki/IBM_CP-40), 1972년 [VM/370](https://www.vm.ibm.com/history/timeline.html)으로 **컴퓨터 한 대를 소프트웨어로 쪼개서 사람마다 자기 전용 컴퓨터가 있는 것처럼** 보이게 했습니다.
+
+이때 생긴 개념이 **하이퍼바이저(hypervisor)**입니다. 진짜 하드웨어 위에서 "가짜 컴퓨터"들을 만들고 관리하는 프로그램입니다. 가짜 컴퓨터 안에서는 운영체제가 자기가 진짜 컴퓨터 위에 있다고 믿고 돕니다. 이 안쪽 운영체제를 **게스트 OS**라고 부릅니다.
+
+### PC로 내려오기까지 30년
+
+메인프레임에서는 됐는데 우리가 쓰는 PC와 서버의 칩(x86)에서는 오랫동안 어려웠습니다. x86은 처음부터 가상화를 염두에 두고 설계된 칩이 아니었습니다. 그래서 게스트 OS가 몇몇 명령을 실행하면 하이퍼바이저가 끼어들 틈 없이 그냥 지나가 버렸습니다. 2000년에 나온 [논문](https://www.usenix.org/legacy/events/sec00/full_papers/robin/robin_html/)이 펜티엄 명령 약 250개를 하나하나 따져서 이 문제를 정리했습니다. 당시 업계에서는 x86 가상화가 사실상 불가능하다고 여겼습니다.
+
+1999년 VMware가 이걸 소프트웨어로 우회했습니다. 게스트 OS가 실행하려는 명령 중 문제가 되는 것을 실행 직전에 안전한 명령으로 바꿔치기하는 방식(binary translation)입니다. 이게 1999년 5월에 나온 VMware Workstation입니다([만든 사람들의 회고 논문](https://dl.acm.org/doi/10.1145/2382553.2382554)). 그 뒤 2005~2006년에 인텔(VT-x)과 AMD(AMD-V)가 칩 자체에 [가상화 기능](https://en.wikipedia.org/wiki/X86_virtualization)을 넣으면서 VM은 흔한 기술이 됐습니다. 리눅스에도 KVM이라는 하이퍼바이저가 2007년 2월 [커널 2.6.20](https://lwn.net/Articles/221116/)에 들어갔습니다.
+
+### 클라우드는 VM을 파는 장사였다
+
+2006년 8월 아마존이 [EC2를 내놓습니다](https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta). 아마존 데이터센터의 큰 서버를 VM으로 쪼개서 시간 단위로 빌려주는 서비스입니다. 우리가 "클라우드 서버 한 대 띄운다"고 할 때 받는 건 대부분 이 VM입니다.
+
+VM으로 "환경 통째로 옮기기"는 해결됐습니다. 운영체제까지 전부 들어 있으니 VM 파일을 복사하면 어디서든 똑같이 돕니다. 문제는 **너무 통째로**라는 점입니다.
+
+- 앱 하나 돌리려고 운영체제를 하나 더 띄웁니다. 크기가 수 GB입니다.
+- 켤 때 진짜 컴퓨터처럼 부팅합니다. 수십 초가 걸립니다.
+- 운영체제마다 메모리를 따로 잡아먹으니 한 서버에 많이 못 올립니다.
+
+비유하자면 짐 하나 보내려고 집을 통째로 들어서 옮기는 셈입니다.
+
+## 2단계: 운영체제는 같이 쓰고 칸막이만 치자 (컨테이너)
+
+<img class="diagram" src={diagram} alt="VM과 컨테이너 비교. VM: 하드웨어 위에 호스트 OS와 하이퍼바이저가 있고, 그 위에 VM마다 게스트 OS(커널 포함), 라이브러리, 앱이 통째로 들어간다. 컨테이너: 하드웨어 위의 호스트 OS 커널 하나를 모든 컨테이너가 같이 쓰고, 컨테이너 런타임 위에 컨테이너마다 라이브러리와 앱만 들어간다." width="768" height="320" />
+
+다른 방향의 생각도 있었습니다. 운영체제의 핵심인 **커널**(하드웨어와 직접 이야기하는 부분)은 어차피 다 비슷하니 하나만 두고 같이 쓰자. 대신 프로그램마다 **칸막이**를 쳐서 각자 자기만의 컴퓨터를 쓰는 것처럼 보이게 하자.
+
+아파트에 비유하면 VM은 단독주택을 여러 채 짓는 것이고, 컨테이너는 건물 하나(커널)에 벽으로 호실을 나누는 것입니다. 수도·전기 설비는 건물이 같이 쓰고 각 호실 안의 가구(라이브러리, 설정)만 따로입니다.
+
+이 칸막이도 하루아침에 생기지 않았습니다.
+
+- **1979년 [chroot](https://man.openbsd.org/chroot.2).** 유닉스에서 프로그램에게 "여기가 최상위 폴더야"라고 속이는 기능입니다. 파일만 가렸습니다.
+- **2000년 [FreeBSD jail](https://docs-archive.freebsd.org/44doc/papers/jail/jail.html), 2005년 Solaris Zones.** 파일뿐 아니라 프로세스, 네트워크까지 가리는 칸막이입니다.
+- **2002~2013년 리눅스 [namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html).** "무엇이 보이는가"를 칸막이별로 나눕니다. 이 칸 안에서는 다른 칸의 프로세스도, 네트워크도, 사용자도 안 보입니다.
+- **2008년 리눅스 cgroups.** 구글 엔지니어들이 2006년 ["process containers"](https://lwn.net/Articles/200073/)라는 이름으로 시작해 2008년 커널 2.6.24에 들어갔습니다. "얼마나 쓸 수 있는가"를 나눕니다. 이 칸은 CPU 2개, 메모리 1GB까지만.
+- **2008년 [LXC](https://linuxcontainers.org/lxc/introduction/).** namespaces와 cgroups를 묶어 "리눅스 컨테이너"라는 이름으로 쓸 수 있게 했습니다.
+
+namespaces가 벽이고 cgroups가 호실별 전기 계량기라고 보면 됩니다. 이 둘을 합친 것이 지금 우리가 컨테이너라고 부르는 것의 실체입니다. 컨테이너는 따로 존재하는 물건이 아니라 **칸막이가 쳐진 평범한 리눅스 프로세스**입니다.
+
+<img class="diagram" src={nscg} alt="namespaces와 cgroups. 건물 하나(커널)를 칸막이 벽(namespaces)으로 나눠 앱 A, B, C가 서로를 못 보게 하고, 칸마다 계량기(cgroups)를 달아 CPU와 메모리를 정해진 만큼만 쓰게 한다." width="768" height="300" />
+
+커널을 새로 띄우지 않으니 시작이 1초 안팎이고 운영체제를 통째로 넣지 않으니 크기도 수십~수백 MB입니다. cgroups를 만든 구글은 2014년에 "구글의 모든 것은 컨테이너에서 돈다", 일주일에 컨테이너를 20억 개 넘게 띄운다고 [밝히기도 했습니다](https://speakerdeck.com/jbeda/containers-at-scale).
+
+그런데 2010년 전후까지 컨테이너는 일부 회사만 쓰는 기술이었습니다. 칸막이를 치는 기능은 있었지만 **칸막이 안에 무엇을 어떻게 넣을지**, 그걸 다른 서버로 **어떻게 옮길지**에 대한 쉬운 방법이 없었기 때문입니다.
+
+## 3단계: 짐 싸는 법을 정하자 (도커 이미지)
+
+### 1956년의 선적 컨테이너
+
+도커 로고가 고래 위에 컨테이너를 쌓은 모양인 데는 이유가 있습니다.
+
+1956년 이전에는 배에 짐을 실을 때 자루, 상자, 통을 하나하나 손으로 날랐습니다. 짐마다 모양이 달라서 싣고 내리는 데 며칠씩 걸렸습니다. 말콤 맥린이라는 트럭 운송업자가 규격이 정해진 철제 상자에 짐을 담아 통째로 싣는 방식을 밀어붙였고, 그 뒤로 배든 트럭이든 기차든 **상자 규격만 맞으면 안에 뭐가 들었는지 몰라도** 옮길 수 있게 됐습니다. 1956년 4월 26일 [Ideal X](https://en.wikipedia.org/wiki/SS_Ideal_X)가 컨테이너 58개를 싣고 뉴어크에서 휴스턴으로 떠난 것이 시작입니다. 세계 물류가 이걸로 바뀌었습니다.
+
+<img class="diagram" src={shipping} alt="선적 컨테이너 전과 후. 1956년 이전에는 자루, 통, 크기가 다른 상자를 손으로 하나씩 실어서 며칠씩 걸렸다. 컨테이너 이후에는 같은 규격의 상자를 차곡차곡 쌓아 안에 뭐가 들었는지 몰라도 크레인으로 옮긴다." width="768" height="250" />
+
+### 도커가 한 일
+
+2013년 3월, dotCloud라는 작은 회사의 솔로몬 하익스가 PyCon에서 [5분짜리 발표](https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html)를 하며 도커를 공개합니다. 흔히 오해하는데, 도커가 컨테이너를 발명한 것은 아닙니다. 처음 버전은 앞에서 말한 LXC를 그대로 썼고 1년 뒤 [0.9 버전](https://www.docker.com/blog/docker-0-9-introducing-execution-drivers-and-libcontainer/)에서야 자체 구현(libcontainer)으로 바꿨습니다. 도커가 새로 만든 것은 **포장 방법**이었습니다.
+
+- **Dockerfile.** 짐 싸는 순서를 적은 레시피입니다. "우분투에서 시작해서, 파이썬 깔고, 내 코드 복사하고, 이 명령으로 실행해."
+- **이미지.** 그 레시피대로 싼 짐입니다. 앱이 돌 때 필요한 파일이 전부 들어 있고 어느 리눅스 서버에서 풀어도 똑같이 돕니다.
+- **레지스트리(Docker Hub).** 이미지를 올리고 받는 창고입니다. `docker pull`, `docker push`.
+
+```dockerfile
+FROM python:3.12-slim          # 파이썬이 깔린 리눅스에서 시작
+COPY . /app                    # 내 코드를 넣고
+RUN pip install -r /app/requirements.txt   # 필요한 부품을 깔고
+CMD ["python", "/app/main.py"] # 이렇게 실행해
+```
+
+이 네 줄로 "내 컴퓨터에선 되는데요"가 거의 사라졌습니다. 개발자 노트북에서 돌린 이미지와 서버에서 돌리는 이미지가 **같은 파일**이니까요. 도커는 몇 년 만에 업계 표준이 됐고 회사 이름도 2013년 10월 dotCloud에서 [Docker로 바꿨습니다](https://www.docker.com/docker-news-and-press/dotcloud-inc-now-docker-inc).
+
+### 이미지를 열어 보면
+
+이미지는 마법 상자가 아니라 평범한 파일 몇 개의 묶음입니다.
+
+- **레이어(layer)들.** 파일을 압축한 tar 묶음입니다. Dockerfile의 `COPY`, `RUN` 한 줄이 대체로 레이어 하나가 됩니다. 이미지는 이 레이어를 차곡차곡 쌓은 것입니다.
+- **config.** "실행할 때 이 명령을 써라, 환경 변수는 이거다" 같은 설정을 적은 JSON입니다.
+- **manifest.** 이 이미지가 어떤 config와 어떤 레이어들로 이뤄졌는지 적은 목록입니다.
+
+<img class="diagram" src={anatomy} alt="도커 이미지 속 구조. Dockerfile의 FROM은 베이스 레이어들, COPY는 내 코드 레이어, RUN은 설치한 부품 레이어, CMD는 실행 설정(config)이 된다. manifest는 config와 레이어들을 각각 sha256 지문으로 적어 둔 목록이다." width="768" height="300" />
+
+모든 조각은 내용으로 계산한 지문(`sha256:...`으로 시작하는 digest)으로 불립니다. 내용이 한 글자만 달라도 지문이 바뀌니, 받은 파일이 올린 파일과 똑같은지 바로 확인할 수 있습니다. 같은 지문의 레이어는 이미 갖고 있으면 다시 받지 않습니다. 레이어를 잘 쌓아서 이미지를 가볍게 만든 이야기는 [지난 글](/posts/docker-image-diet/)에 적었습니다.
+
+## 4단계: 도커 혼자 정하지 말자 (OCI)
+
+### 한 회사가 표준을 쥐고 있으면
+
+2014년쯤 되자 컨테이너는 업계 전체가 쓰는 기술이 됐는데, 그 포장 규격은 Docker라는 회사 하나가 정하고 있었습니다. 다른 회사들 입장에서는 불안한 일입니다. 도커가 규격을 바꾸면 따라가야 하고 도커의 사업 방향이 곧 업계의 방향이 됩니다.
+
+2014년 12월 CoreOS라는 회사가 [rkt라는](https://www.infoq.com/news/2014/12/coreos-rocket/) 다른 컨테이너 도구와 appc라는 별도 이미지 규격을 내놓았습니다. 이대로 가면 "도커용 이미지"와 "rkt용 이미지"가 따로 노는, 선적 컨테이너 규격이 나라마다 다른 상황이 될 수도 있었습니다.
+
+### 규격은 모두의 것으로
+
+2015년 6월, Docker와 CoreOS, 구글, 마이크로소프트, 아마존, 레드햇 등이 리눅스 재단 아래 [**OCI(Open Container Initiative)**](https://opencontainers.org/posts/announcements/2015-06-20-industry-leaders-unite-to-create-project-for-open-container-standard/)를 만들었습니다. 도커는 자기 이미지 형식과 컨테이너 실행 도구(runc)를 기부했습니다. 그리고 2017년 7월 [1.0이 나왔습니다](https://opencontainers.org/posts/blog/2017-07-19-oci-v1-0-bringing-containers-closer-to-standardization/). 이미지 규격은 도커의 이미지 형식(V2)을, 실행 규격은 runc를 바탕으로 했습니다. OCI가 정하는 건 세 가지입니다.
+
+| 규격 | 정하는 것 | 선적 컨테이너로 치면 |
+|---|---|---|
+| Image spec | 이미지가 어떤 파일로 이뤄지는가 (manifest, config, 레이어) | 상자의 크기와 모양 |
+| Runtime spec | 이미지를 풀어 컨테이너로 실행하는 방법 | 크레인이 상자를 내리는 방법 |
+| Distribution spec | 레지스트리에 올리고 받는 방법 ([2021년 1.0](https://opencontainers.org/posts/blog/2021-05-05-oci-dist-spec-v1/)) | 항구가 상자를 주고받는 방법 |
+
+OCI는 프로그램이 아니라 **문서**입니다. 이 문서대로만 만들면 누가 만든 도구든 서로 호환됩니다.
+
+<img class="diagram" src={ociflow} alt="OCI 규격의 흐름. 빌드 도구(Docker, Podman, Buildah)가 이미지를 만들고, 이미지는 Image spec을 따른다. 레지스트리(Docker Hub, ghcr.io, ECR)에 push하고 pull하는 방법은 Distribution spec, 런타임(containerd, CRI-O, runc)이 이미지를 컨테이너로 실행하는 방법은 Runtime spec이 정한다." width="768" height="250" />
+
+### 그래서 뭐가 좋아졌나
+
+지금 "도커 이미지"라고 부르는 것은 사실상 **OCI 이미지**입니다. 그래서 이런 일이 가능합니다.
+
+- 도커로 만든 이미지를 Podman, containerd, CRI-O 같은 다른 도구가 그대로 실행합니다.
+- 이미지를 Docker Hub뿐 아니라 GitHub(ghcr.io), AWS ECR, 구글 Artifact Registry 어디에든 올릴 수 있습니다. 모두 같은 규격으로 말하니까요.
+- 쿠버네티스는 컨테이너 수백, 수천 개를 여러 서버에 나눠 띄우고 죽으면 다시 살려 주는 관리 프로그램입니다. 2022년 쿠버네티스 1.24가 내부에서 도커를 직접 쓰던 부분(dockershim)을 [걷어냈을 때](https://kubernetes.io/blog/2022/02/17/dockershim-faq/) 꽤 시끄러웠지만 실제로는 거의 아무 일도 일어나지 않았습니다. 쿠버네티스는 containerd로 OCI 이미지를 돌리고 도커로 만든 이미지도 OCI 이미지라서 그대로 돌아갔습니다.
+
+## OCI 이후: 상자에 무엇이든 담는다
+
+여기부터는 개발자 쪽에 가까운 이야기입니다. 큰 흐름만 보려면 [다음 절](#그래서-vm은-사라졌나)로 건너뛰어도 됩니다.
+
+상자 규격이 정해진 뒤에도 업계는 같은 방식으로 표준을 계속 늘려 가고 있습니다. 상자를 다루는 쪽, 상자에 붙이는 것, 상자에 담는 것 순서로 보면 이렇습니다.
+
+**상자를 다루는 쪽: CRI (2016년).** 쿠버네티스가 컨테이너 런타임(컨테이너를 실제로 띄우는 프로그램)과 대화하는 방식을 정한 [인터페이스](https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/)입니다. 그 전에는 쿠버네티스 코드 안에 도커와 rkt를 직접 붙여 쓰고 있었습니다. containerd와 CRI-O가 이 인터페이스를 구현합니다. 2022년에 dockershim을 걷어내도 조용했던 데는 OCI와 함께 이 규격도 한몫했습니다.
+
+**상자에 붙이는 것: 서명과 부품 목록 (OCI 1.1, 2024년).** 이미지·배포 규격이 [1.1로 올라가면서](https://opencontainers.org/posts/blog/2024-03-13-image-and-distribution-1-1/) 이미지에 다른 파일을 "이 이미지에 딸린 것"이라고 매달 수 있게 됐습니다. 대표적인 게 서명과 SBOM(이미지에 든 부품 목록)입니다. 택배 상자에 붙는 송장과 검수 스티커라고 보면 됩니다. 받은 이미지를 정말 그 회사가 만들었는지 확인하는 서명 도구로는 [Sigstore의 cosign](https://blog.sigstore.dev/sigstore-openssf-graduation/)과 CNCF의 Notary Project가 자리 잡았습니다. 둘 다 서명을 이 방식으로 이미지 옆에 붙여 둡니다.
+
+<img class="diagram" src={attach} alt="OCI 1.1의 부속물. 이미지 sha256:9c2e41…에 서명(누가 만들었는지)과 SBOM(안에 든 부품 목록)이 꼬리표처럼 매달린다. 꼬리표마다 subject로 주인 이미지의 지문을 적어 둔다." width="768" height="270" />
+
+**상자에 담는 것: 컨테이너가 아닌 것들.** 레지스트리는 이제 컨테이너 이미지만 두는 창고가 아닙니다. 쿠버네티스 앱 설치 묶음인 Helm 차트도 [OCI 레지스트리에 올립니다](https://helm.sh/docs/topics/registries/). AI 모델을 OCI 형식으로 포장하는 규격인 [ModelPack](https://www.cncf.io/projects/modelpack/)은 2025년 CNCF에 들어왔습니다. 쿠버네티스에는 OCI 이미지를 실행하지 않고 파일 묶음으로 파드(쿠버네티스가 컨테이너를 띄우는 단위)에 붙이는 [Image Volume](https://kubernetes.io/blog/2025/04/29/kubernetes-v1-33-image-volume-beta/) 기능도 생겼습니다. 모델 파일이나 데이터 묶음을 이미지와 같은 길로 배포하려는 것입니다.
+
+처음엔 "도커 이미지 규격"이었던 OCI가 이제는 무엇이든 담아 나르는 범용 상자 규격이 되어 가고 있습니다.
+
+## 그래서 VM은 사라졌나
+
+아닙니다. 둘은 경쟁이라기보다 겹쳐서 쓰입니다.
+
+<img class="diagram" src={nesting} alt="VM과 컨테이너는 겹쳐 쓴다. 맥에서는 macOS 위에 리눅스 VM이 있고 그 안에서 컨테이너가 돈다. 클라우드에서는 물리 서버 위에 VM(쿠버네티스 노드)이 여러 개 있고 그 안에서 컨테이너가 돈다." width="768" height="280" />
+
+- **맥에서 도커를 쓰면 사실 VM 안에서 돕니다.** 컨테이너는 리눅스 커널을 같이 쓰는 기술인데 맥은 리눅스가 아닙니다. 그래서 Docker Desktop은 보이지 않는 작은 리눅스 VM을 하나 띄우고 그 안에서 컨테이너를 돌립니다([공식 문서](https://docs.docker.com/desktop/features/vmm/)).
+- **클라우드의 컨테이너도 대부분 VM 위에 있습니다.** 쿠버네티스 노드(컨테이너가 실제로 올라가는 서버) 하나하나가 보통 EC2 같은 VM입니다. VM으로 회사·고객끼리 단단히 나누고 그 안에서 컨테이너로 앱을 가볍게 나눕니다.
+- **둘을 섞은 것도 나왔습니다.** 컨테이너는 커널을 같이 쓰는 만큼 VM보다 벽이 얇습니다. 남의 코드를 돌려야 하는 AWS Lambda와 Fargate는 [Firecracker](https://aws.amazon.com/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/)라는, 0.125초 만에 뜨는 아주 작은 VM에 작업을 하나씩 넣어 돌립니다. VM의 두꺼운 벽과 컨테이너의 가벼움을 같이 가져가려는 것입니다.
+- **AI 에이전트 때문에 이 흐름이 더 빨라졌습니다.** AI가 짠 코드를 그 자리에서 실행해 보는 서비스가 늘면서, 커널을 같이 쓰는 보통 컨테이너로는 벽이 얇다는 이야기가 많아졌습니다. 쿠버네티스에도 AI 에이전트의 코드를 따로 격리해 돌리는 [agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox)가 2025년 공식 하위 프로젝트로 생겼습니다. 격리는 [gVisor와 Kata Containers](https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke/)에 맡깁니다. gVisor는 소프트웨어로 커널을 한 겹 더 두고, Kata는 파드마다 작은 VM을 씌웁니다.
+- **클라우드 회사도 못 들여다보게.** [Confidential Containers](https://www.cncf.io/blog/2026/07/22/confidential-containers-becomes-a-cncf-incubating-project/)는 파드 하나하나를 메모리까지 하드웨어로 암호화한 VM에 넣어서 클라우드 운영자조차 안을 볼 수 없게 합니다. 2026년 7월 CNCF 인큐베이팅 프로젝트가 됐습니다.
+
+## 다음은 무엇인가: WebAssembly
+
+차세대 후보로 가장 많이 거론되는 건 WebAssembly(Wasm)입니다. 2019년 도커를 만든 솔로몬 하익스가 "WASM+WASI가 2008년에 있었다면 도커를 만들 필요가 없었을 것"이라는 [트윗](https://bytecodealliance.org/articles/ten-years-of-webassembly-a-retrospective)을 올려 화제가 되기도 했습니다.
+
+Wasm은 원래 브라우저에서 프로그램을 빠르게 돌리려고 만든 실행 형식입니다. 특정 CPU나 운영체제에 묶이지 않는 작은 실행 파일입니다. 프로그램이 파일이나 네트워크에 손대려면 하나하나 허락을 받아야 합니다. WASI는 이걸 브라우저 밖, 서버에서 쓰기 위한 표준 인터페이스입니다. 운영체제를 들고 다닐 필요도, 커널을 칸막이로 나눌 필요도 없으니 컨테이너보다 한 단계 더 가볍습니다.
+
+<img class="diagram" src={weight} alt="들고 다니는 것 비교. VM은 게스트 OS, 라이브러리, 앱을 들고 다니고 하드웨어를 같이 쓴다. 컨테이너는 라이브러리와 앱을 들고 다니고 커널을 같이 쓴다. Wasm은 앱(.wasm)만 들고 다니고 Wasm 런타임을 같이 쓴다." width="768" height="290" />
+
+다만 하익스 본인이 나중에 그 트윗은 많이 오해받았고 Wasm이 도커를 대체한다는 뜻은 아니었다고 [덧붙였습니다](https://thenewstack.io/webassembly-wont-replace-docker-anytime-soon-docker-cto/). 서버 프로그램이 기대는 기능은 아직 하나씩 표준에 들어오는 중입니다. 비동기 입출력을 기본으로 지원하는 [WASI 0.3](https://wasi.dev/releases/wasi-p3)도 2026년 6월에야 확정됐습니다.
+
+재미있게도 Wasm도 결국 OCI 상자에 담겨 배포됩니다. CNCF에서 Wasm 모듈을 OCI artifact로 담는 [형식](https://tag-runtime.cncf.io/wgs/wasm/deliverables/wasm-oci-artifact/)을 정리했습니다. containerd나 Podman 같은 기존 도구로도 돌릴 수 있게 하고 있습니다. 제 생각에는 차세대가 무엇이 되든 판을 새로 깔기보다는 지금 깔린 OCI 길 위에 올라탈 것 같습니다.
+
+## 정리
+
+| | 무엇을 나누나 | 크기 | 시작 | 벽 두께 |
+|---|---|---|---|---|
+| VM | 하드웨어 (운영체제를 통째로 하나 더) | 수 GB | 수십 초 | 두껍다 |
+| 컨테이너 | 운영체제 안 (커널은 같이 씀) | 수십~수백 MB | 1초 안팎 | 얇다 |
+
+- **VM**은 비싼 컴퓨터를 나눠 쓰려고 생겼고, 클라우드의 기본 단위가 됐습니다.
+- **컨테이너**는 "운영체제까지 매번 들고 다닐 필요 있나?"에서 나왔습니다. 기술 자체는 1979년부터 조금씩 쌓였습니다.
+- **도커 이미지**는 컨테이너에 넣을 짐을 싸고 옮기는 방법을 쉽게 만들었고 그래서 컨테이너가 모두의 기술이 됐습니다.
+- **OCI**는 그 포장 규격을 한 회사 대신 모두가 같이 정하게 했습니다. 덕분에 어떤 도구로 만들든 어디서든 돕니다. 지금은 서명, AI 모델, Wasm까지 담는 범용 상자가 되어 가고 있습니다.
+
+60년 동안 문제는 그대로였습니다. "이 프로그램을 저기서도 똑같이 돌리고 싶다." 바뀐 건 그걸 얼마나 가볍게, 그리고 누구의 규칙으로 하느냐였습니다.
