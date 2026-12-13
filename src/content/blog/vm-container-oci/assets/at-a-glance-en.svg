@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 356" role="img" aria-label="The four at a glance. VM: a whole extra computer built in software, from 1960s mainframes and on PCs in 1999. Container: one computer with partitions inside the operating system, bit by bit since chroot in 1979. Docker image: a way to pack what goes inside the partition, 2013. OCI: that packing method as an industry standard rather than one company's, 2015." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <rect x="6" y="6" width="372" height="166" rx="16" fill="#3d1f1f" stroke="#f85149" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="36" y="57.0" width="76" height="54" rx="7" fill="none" stroke="#f85149" stroke-width="2.5"/>
+  <rect x="52" y="68.0" width="44" height="32" rx="4" fill="#f85149" fill-opacity="0.18" stroke="#f85149" stroke-width="1.5"/>
+  <path d="M74,111.0 V120.0 M58,121.0 H90" stroke="#f85149" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="67.1" cy="83.0" r="2.53" fill="#f85149"/>
+  <circle cx="80.9" cy="83.0" r="2.53" fill="#f85149"/>
+  <path d="M69.4,88.75 Q74,93.35 78.6,88.75" fill="none" stroke="#f85149" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="62.5" cy="88.75" r="2.76" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="85.5" cy="88.75" r="2.76" fill="#ff7b9c" fill-opacity="0.45"/>
+  <text x="140" y="48" font-size="21" font-weight="800" text-anchor="start" fill="#c9d1d9">VM</text>
+  <text x="140" y="78" font-size="14" text-anchor="start" fill="#c9d1d9">A whole extra computer,</text>
+  <text x="140" y="99" font-size="14" text-anchor="start" fill="#c9d1d9">built in software</text>
+  <rect x="140" y="128" width="146" height="24" rx="12" fill="#f85149" fill-opacity="0.18"/>
+  <text x="150" y="145" font-size="12" font-weight="700" text-anchor="start" fill="#f85149">1960s · PCs in 1999</text>
+  <rect x="388" y="6" width="372" height="166" rx="16" fill="#14302a" stroke="#56d3a3" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="426" y="51.0" width="60" height="74" rx="5" fill="none" stroke="#56d3a3" stroke-width="2.5"/>
+  <rect x="433" y="59.0" width="12" height="11" rx="2" fill="#56d3a3" fill-opacity="0.25" stroke="#56d3a3" stroke-width="1.2"/>
+  <rect x="450" y="59.0" width="12" height="11" rx="2" fill="#56d3a3" fill-opacity="0.25" stroke="#56d3a3" stroke-width="1.2"/>
+  <rect x="467" y="59.0" width="12" height="11" rx="2" fill="#56d3a3" fill-opacity="0.25" stroke="#56d3a3" stroke-width="1.2"/>
+  <rect x="433" y="75.0" width="12" height="11" rx="2" fill="#56d3a3" fill-opacity="0.25" stroke="#56d3a3" stroke-width="1.2"/>
+  <rect x="450" y="75.0" width="12" height="11" rx="2" fill="#56d3a3" fill-opacity="0.25" stroke="#56d3a3" stroke-width="1.2"/>
+  <rect x="467" y="75.0" width="12" height="11" rx="2" fill="#56d3a3" fill-opacity="0.25" stroke="#56d3a3" stroke-width="1.2"/>
+  <path d="M420,125.0 H492" stroke="#56d3a3" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="449.4" cy="107.0" r="2.4200000000000004" fill="#56d3a3"/>
+  <circle cx="462.6" cy="107.0" r="2.4200000000000004" fill="#56d3a3"/>
+  <path d="M451.6,112.5 Q456,116.9 460.4,112.5" fill="none" stroke="#56d3a3" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="445.0" cy="112.5" r="2.64" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="467.0" cy="112.5" r="2.64" fill="#ff7b9c" fill-opacity="0.45"/>
+  <text x="522" y="48" font-size="21" font-weight="800" text-anchor="start" fill="#c9d1d9">Container</text>
+  <text x="522" y="78" font-size="14" text-anchor="start" fill="#c9d1d9">One computer, with</text>
+  <text x="522" y="99" font-size="14" text-anchor="start" fill="#c9d1d9">partitions inside the OS</text>
+  <rect x="522" y="128" width="150" height="24" rx="12" fill="#56d3a3" fill-opacity="0.18"/>
+  <text x="532" y="145" font-size="12" font-weight="700" text-anchor="start" fill="#56d3a3">Since chroot, 1979</text>
+  <rect x="6" y="182" width="372" height="166" rx="16" fill="#132339" stroke="#58a6ff" stroke-opacity="0.6" stroke-width="1.5"/>
+  <path d="M38,251.0 L48,233.0 H100 L110,251.0 Z" fill="#58a6ff" fill-opacity="0.25" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="38" y="251.0" width="72" height="50" rx="4" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+  <path d="M74,233.0 V263.0" stroke="#58a6ff" stroke-width="5" stroke-opacity="0.5"/>
+  <circle cx="66.5" cy="277.0" r="2.75" fill="#58a6ff"/>
+  <circle cx="81.5" cy="277.0" r="2.75" fill="#58a6ff"/>
+  <path d="M69.0,283.25 Q74,288.25 79.0,283.25" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="61.5" cy="283.25" r="3.0" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="86.5" cy="283.25" r="3.0" fill="#ff7b9c" fill-opacity="0.45"/>
+  <text x="140" y="224" font-size="21" font-weight="800" text-anchor="start" fill="#c9d1d9">Docker image</text>
+  <text x="140" y="254" font-size="14" text-anchor="start" fill="#c9d1d9">How to pack what goes</text>
+  <text x="140" y="275" font-size="14" text-anchor="start" fill="#c9d1d9">inside the partition</text>
+  <rect x="140" y="304" width="50" height="24" rx="12" fill="#58a6ff" fill-opacity="0.18"/>
+  <text x="150" y="321" font-size="12" font-weight="700" text-anchor="start" fill="#58a6ff">2013</text>
+  <rect x="388" y="182" width="372" height="166" rx="16" fill="#251a3a" stroke="#bc8cff" stroke-opacity="0.6" stroke-width="1.5"/>
+  <path d="M442,287.0 L434,307.0 L444,302.0 L450,311.0 L456,291.0 Z" fill="#bc8cff" fill-opacity="0.5"/>
+  <path d="M470,287.0 L478,307.0 L468,302.0 L462,311.0 L456,291.0 Z" fill="#bc8cff" fill-opacity="0.5"/>
+  <circle cx="456" cy="261.0" r="33" fill="#251a3a" stroke="#bc8cff" stroke-width="2.5"/>
+  <circle cx="456" cy="261.0" r="26" fill="none" stroke="#bc8cff" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="448.5" cy="259.0" r="2.75" fill="#bc8cff"/>
+  <circle cx="463.5" cy="259.0" r="2.75" fill="#bc8cff"/>
+  <path d="M451.0,265.25 Q456,270.25 461.0,265.25" fill="none" stroke="#bc8cff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="443.5" cy="265.25" r="3.0" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="468.5" cy="265.25" r="3.0" fill="#ff7b9c" fill-opacity="0.45"/>
+  <text x="522" y="224" font-size="21" font-weight="800" text-anchor="start" fill="#c9d1d9">OCI</text>
+  <text x="522" y="254" font-size="14" text-anchor="start" fill="#c9d1d9">That packing method,</text>
+  <text x="522" y="275" font-size="14" text-anchor="start" fill="#c9d1d9">as everyone's standard</text>
+  <rect x="522" y="304" width="50" height="24" rx="12" fill="#bc8cff" fill-opacity="0.18"/>
+  <text x="532" y="321" font-size="12" font-weight="700" text-anchor="start" fill="#bc8cff">2015</text>
+</svg>

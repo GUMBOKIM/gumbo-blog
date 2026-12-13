@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 270" role="img" aria-label="Attachments in OCI 1.1. A signature (who made it) and an SBOM (list of parts inside) hang off image sha256:9c2e41… like luggage tags, each recording its owner's fingerprint as the subject." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <path d="M114,96 L124,78 H176 L186,96 Z" fill="#58a6ff" fill-opacity="0.25" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="114" y="96" width="72" height="50" rx="4" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+  <path d="M150,78 V108" stroke="#58a6ff" stroke-width="5" stroke-opacity="0.5"/>
+  <circle cx="142.5" cy="122" r="2.75" fill="#58a6ff"/>
+  <circle cx="157.5" cy="122" r="2.75" fill="#58a6ff"/>
+  <path d="M145.0,128.25 Q150,133.25 155.0,128.25" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="137.5" cy="128.25" r="3.0" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="162.5" cy="128.25" r="3.0" fill="#ff7b9c" fill-opacity="0.45"/>
+  <text x="150" y="172" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">Image</text>
+  <text x="150" y="188" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" fill="#58a6ff">sha256:9c2e41…</text>
+  <path d="M186,100 C270,100 330,59 404,59" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M400,50 L416,30 H740 V88 H416 Z" fill="#2e2614" stroke="#d29922" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="414" cy="59" r="4" fill="none" stroke="#d29922" stroke-width="1.5"/>
+  <text x="428" y="50" font-size="13" font-weight="700" text-anchor="start" fill="#c9d1d9">Signature</text>
+  <text x="428" y="66" font-size="11" text-anchor="start" fill="#8b949e">Proves who made it</text>
+  <text x="428" y="81" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#d29922">subject: sha256:9c2e41…</text>
+  <path d="M186,100 C270,100 330,147 404,147" fill="none" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M400,138 L416,118 H740 V176 H416 Z" fill="#251a3a" stroke="#bc8cff" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="414" cy="147" r="4" fill="none" stroke="#bc8cff" stroke-width="1.5"/>
+  <text x="428" y="138" font-size="13" font-weight="700" text-anchor="start" fill="#c9d1d9">SBOM</text>
+  <text x="428" y="154" font-size="11" text-anchor="start" fill="#8b949e">List of the parts inside</text>
+  <text x="428" y="169" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" fill="#bc8cff">subject: sha256:9c2e41…</text>
+  <text x="14" y="226" font-size="11.5" text-anchor="start" fill="#8b949e">Each tag records 'my owner is sha256:9c2e41…' (the subject).</text>
+  <text x="14" y="244" font-size="11.5" text-anchor="start" fill="#8b949e">Ask the registry for what belongs to this image and it finds them all (Referrers API). Fingerprints are examples.</text>
+</svg>

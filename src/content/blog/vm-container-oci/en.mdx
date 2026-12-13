@@ -1,0 +1,211 @@
+---
+title: "VMs, Docker Images and OCI: Sixty Years of Moving Programs Whole"
+description: "To kill \"it works on my machine\", we imitated whole computers, then put up partitions, then agreed on a packing standard"
+category: dev
+date: 2026-12-13
+---
+
+import diagram from './assets/vm-vs-container-en.svg?url';
+import glance from './assets/at-a-glance-en.svg?url';
+import timeline from './assets/timeline-en.svg?url';
+import anatomy from './assets/image-anatomy-en.svg?url';
+import ociflow from './assets/oci-flow-en.svg?url';
+import works from './assets/works-en.svg?url';
+import shipping from './assets/shipping-en.svg?url';
+import nscg from './assets/ns-cgroups-en.svg?url';
+import attach from './assets/oci-attach-en.svg?url';
+import nesting from './assets/nesting-en.svg?url';
+import weight from './assets/weight-en.svg?url';
+
+If you write software you hear VM, Docker, container, image and OCI every day. Developers toss these words around without thinking, but to anyone outside the field they're hard to tell apart. Yet many of the apps and web services we use every day run on them. It struck me that people who don't code might like to know this much too, so I wrote it down.
+
+Once I started, I found that although I use Docker daily, I stumble if someone asks "so how is that different from a VM?" or "what's OCI, then?". So I went through **why** each of these appeared, in order.
+
+The short version first:
+
+<img class="diagram" src={glance} alt="The four at a glance. VM: a whole extra computer built in software, from 1960s mainframes and on PCs in 1999. Container: one computer with partitions inside the operating system, bit by bit since chroot in 1979. Docker image: a way to pack what goes inside the partition, 2013. OCI: that packing method as an industry standard rather than one company's, 2015." width="768" height="356" />
+
+Laid out over sixty years, it looks like this.
+
+<img class="diagram" src={timeline} alt="Sixty-year timeline of VMs, containers, and packaging standards. VMs: 1967 CP-40, 1972 VM/370, 1999 VMware, 2005 VT-x, 2006 EC2, 2007 KVM, 2018 Firecracker. Containers: 1979 chroot, 2000 jail, 2002 namespaces, 2008 cgroups and LXC. Packaging and standards: 2013 Docker, 2014 rkt, 2015 OCI formed, 2017 OCI 1.0, 2022 Kubernetes removes dockershim, 2024 OCI 1.1." width="768" height="300" />
+
+## Where it starts: "It works on my machine"
+
+A program doesn't run on its own. It runs on an operating system and leans on the parts installed there (libraries) and on its configuration. It's like cooking: the recipe (the code) alone won't give you the same dish. The kitchen (the OS), the tools and ingredients (libraries) and the heat (config) all have to match.
+
+So a program that ran fine on a developer's laptop often breaks on the server. The server has a different Python version, or a library that happened to be on the laptop isn't on the server. That is where the old developer joke "it works on my machine" comes from.
+
+<img class="diagram" src={works} alt="It works on my machine. My laptop has the app code, Python 3.12 and libraries A and B, so it runs. The server got the same code copied over but has Python 3.8 and no library B, so it fails." width="768" height="300" />
+
+The obvious fix: **don't ship just the program, ship the environment it runs in too.** The last sixty years are the story of making that "ship it whole" lighter.
+
+## Step 1: imitate the whole computer (VMs)
+
+### Sharing an expensive computer
+
+VMs (virtual machines) are older than you might think. They began on IBM mainframes in the 1960s. Computers filled rooms and cost a fortune, so many people had to share one. With [CP-40](https://en.wikipedia.org/wiki/IBM_CP-40) in 1967 and [VM/370](https://www.vm.ibm.com/history/timeline.html) in 1972, IBM **split one computer in software so that each person seemed to have a computer of their own.**
+
+That's where the **hypervisor** comes from: a program on the real hardware that creates and manages "fake computers". Inside each fake computer an operating system runs believing it's on real hardware. That inner OS is called the **guest OS**.
+
+### Thirty years to reach the PC
+
+It worked on mainframes but was hard for a long time on the chips in our PCs and servers (x86). x86 wasn't designed with virtualization in mind, so a few instructions from a guest OS would slip through without giving the hypervisor a chance to step in. A [2000 paper](https://www.usenix.org/legacy/events/sec00/full_papers/robin/robin_html/) went through the Pentium's roughly 250 instructions one by one to pin this down, and at the time x86 virtualization was widely considered impossible.
+
+In 1999 VMware worked around this in software: right before the guest ran a problematic instruction, it swapped in a safe one (binary translation). That was VMware Workstation, released in May 1999 ([its creators' retrospective](https://dl.acm.org/doi/10.1145/2382553.2382554)). Then in 2005 and 2006 Intel (VT-x) and AMD (AMD-V) added [virtualization support](https://en.wikipedia.org/wiki/X86_virtualization) to the chips themselves, and VMs became commonplace. Linux got its own hypervisor, KVM, in [kernel 2.6.20](https://lwn.net/Articles/221116/) in February 2007.
+
+### The cloud was a business of renting VMs
+
+In August 2006 Amazon [launched EC2](https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta): it carves big servers in its data centers into VMs and rents them by the hour. When we say "spin up a cloud server", what we usually get is one of these VMs.
+
+VMs solved "ship the environment whole". The OS is inside, so copy the VM file and it runs the same anywhere. The catch is that it's **too whole**.
+
+- You boot a second operating system just to run one app. That's gigabytes.
+- It boots like a real computer. That's tens of seconds.
+- Every OS takes its own memory, so you can't fit many on one server.
+
+It's like moving your entire house to send one parcel.
+
+## Step 2: share the OS, just put up partitions (containers)
+
+<img class="diagram" src={diagram} alt="VMs versus containers. VM: on the hardware sit a host OS and a hypervisor, and each VM carries a whole guest OS (with its own kernel), libraries and the app. Containers: every container shares the one host OS kernel, and each container holds only its libraries and app on top of a container runtime." width="768" height="320" />
+
+There was another line of thought. The core of an operating system, the **kernel** (the part that talks to the hardware), is much the same everywhere, so keep one and share it. Instead, put **partitions** around each program so it looks like it has a computer to itself.
+
+Think of housing: VMs are building several detached houses, containers are dividing one building (the kernel) into apartments. The building shares plumbing and wiring; only the furniture inside each unit (libraries, config) is separate.
+
+The partitions didn't appear overnight either.
+
+- **1979, [chroot](https://man.openbsd.org/chroot.2).** A Unix feature that tells a program "this folder is the top". It only hid files.
+- **2000, [FreeBSD jail](https://docs-archive.freebsd.org/44doc/papers/jail/jail.html); 2005, Solaris Zones.** Partitions that hide processes and networking too, not just files.
+- **2002 to 2013, Linux [namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html).** They split *what you can see* per partition. Inside one, you can't see other partitions' processes, networks or users.
+- **2008, Linux cgroups.** Google engineers started them in 2006 as ["process containers"](https://lwn.net/Articles/200073/), and they landed in kernel 2.6.24 in 2008. They split *how much you can use*: this partition gets 2 CPUs and 1GB of memory, no more.
+- **2008, [LXC](https://linuxcontainers.org/lxc/introduction/).** Bundled namespaces and cgroups under the name "Linux containers".
+
+Namespaces are the walls and cgroups are each apartment's electricity meter. Put them together and you have what we call a container today. So a container isn't a separate kind of thing. It's **an ordinary Linux process with partitions around it.**
+
+<img class="diagram" src={nscg} alt="Namespaces and cgroups. One building (the kernel) is split by walls (namespaces) so apps A, B and C can't see each other, and each unit has a meter (cgroups) so it only uses its share of CPU and memory." width="768" height="300" />
+
+No new kernel to boot means it starts in about a second, and no whole OS inside means tens to hundreds of megabytes. Google, which built cgroups, [said in 2014](https://speakerdeck.com/jbeda/containers-at-scale) that "everything at Google runs in a container", starting over two billion containers a week.
+
+Yet until around 2010 containers were something only a few companies used. The partitions existed, but there was no easy way to decide **what to put inside them** or **how to move that to another server.**
+
+## Step 3: agree on how to pack (Docker images)
+
+### The shipping container of 1956
+
+There's a reason Docker's logo is a whale carrying stacked containers.
+
+Before 1956, cargo was loaded onto ships sack by sack, box by box, barrel by barrel, by hand. Every item was a different shape, so loading and unloading took days. A trucking man named Malcom McLean pushed the idea of packing goods into steel boxes of a fixed size and loading the boxes whole. After that, ships, trucks and trains could move anything **as long as the box fit the standard, without knowing what was inside.** It began on April 26, 1956, when the [Ideal X](https://en.wikipedia.org/wiki/SS_Ideal_X) sailed from Newark to Houston with 58 containers, and it reshaped world trade.
+
+<img class="diagram" src={shipping} alt="Before and after shipping containers. Before 1956, sacks, barrels and odd-sized crates were loaded by hand one at a time, taking days. After containers, boxes of one standard size stack neatly and cranes move them without knowing what's inside." width="768" height="250" />
+
+### What Docker did
+
+In March 2013 Solomon Hykes of a small company called dotCloud showed Docker in a [five-minute talk](https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html) at PyCon. A common misunderstanding: Docker didn't invent containers. The first version simply used LXC from above, and only switched to its own implementation (libcontainer) a year later in [version 0.9](https://www.docker.com/blog/docker-0-9-introducing-execution-drivers-and-libcontainer/). What Docker made new was **the packaging.**
+
+- **Dockerfile.** A recipe that writes down the packing steps. "Start from Ubuntu, install Python, copy my code, run it with this command."
+- **Image.** The package made by following that recipe. It holds every file the app needs and unpacks the same on any Linux server.
+- **Registry (Docker Hub).** A warehouse to push and pull images. `docker pull`, `docker push`.
+
+```dockerfile
+FROM python:3.12-slim          # start from Linux with Python installed
+COPY . /app                    # put my code in
+RUN pip install -r /app/requirements.txt   # install the parts it needs
+CMD ["python", "/app/main.py"] # run it like this
+```
+
+Those four lines nearly made "it works on my machine" go away. The image you ran on your laptop and the one on the server are **the same files.** Within a few years Docker was the industry standard, and in October 2013 dotCloud [renamed itself Docker](https://www.docker.com/docker-news-and-press/dotcloud-inc-now-docker-inc).
+
+### Opening up an image
+
+An image is a bundle of a few ordinary files.
+
+- **Layers.** Compressed tar archives of files. Each `COPY` or `RUN` line in a Dockerfile usually becomes one layer, and the image is these layers stacked up.
+- **Config.** A JSON file with settings like "run this command, with these environment variables".
+- **Manifest.** A list of which config and which layers make up this image.
+
+<img class="diagram" src={anatomy} alt="Inside a Docker image. In the Dockerfile, FROM becomes the base layers, COPY a layer with my code, RUN a layer with installed parts, and CMD the run settings (config). The manifest lists the config and each layer by its sha256 fingerprint." width="768" height="300" />
+
+Every piece is named by a fingerprint computed from its contents (a digest starting with `sha256:...`). Change one character and the fingerprint changes, so you can tell immediately whether what you pulled is exactly what was pushed. A layer with a fingerprint you already have is never downloaded again. I wrote about stacking layers well to slim images down in [an earlier post](/en/posts/docker-image-diet/).
+
+## Step 4: don't let Docker decide alone (OCI)
+
+### When one company holds the standard
+
+By around 2014 the whole industry used containers, but the packing format was decided by one company, Docker. For everyone else that's uncomfortable: if Docker changes the format you have to follow, and Docker's business direction becomes the industry's.
+
+In December 2014 a company called CoreOS released a different container tool, [rkt](https://www.infoq.com/news/2014/12/coreos-rocket/), with its own image format, appc. Left alone, things could have split into "images for Docker" and "images for rkt", like each country having its own shipping container size.
+
+### Making the standard everyone's
+
+In June 2015 Docker, CoreOS, Google, Microsoft, Amazon, Red Hat and others formed the [**OCI (Open Container Initiative)**](https://opencontainers.org/posts/announcements/2015-06-20-industry-leaders-unite-to-create-project-for-open-container-standard/) under the Linux Foundation. Docker donated its image format and its container runner (runc). [Version 1.0](https://opencontainers.org/posts/blog/2017-07-19-oci-v1-0-bringing-containers-closer-to-standardization/) came out in July 2017, with the image spec based on Docker's V2 image format and the runtime spec on runc. OCI defines three things.
+
+| Spec | Defines | In shipping terms |
+|---|---|---|
+| Image spec | Which files make up an image (manifest, config, layers) | The box's size and shape |
+| Runtime spec | How to unpack an image and run it as a container | How the crane unloads the box |
+| Distribution spec | How to push to and pull from a registry ([1.0 in 2021](https://opencontainers.org/posts/blog/2021-05-05-oci-dist-spec-v1/)) | How ports hand boxes over |
+
+OCI isn't a program, it's **a set of documents.** Follow them and your tool works with everyone else's.
+
+<img class="diagram" src={ociflow} alt="How the OCI specs fit together. Build tools (Docker, Podman, Buildah) make an image that follows the Image spec. Pushing to and pulling from a registry (Docker Hub, ghcr.io, ECR) follows the Distribution spec, and a runtime (containerd, CRI-O, runc) runs the image as a container following the Runtime spec." width="768" height="250" />
+
+### What got better
+
+What we call a "Docker image" today is, in practice, **an OCI image.** That's why:
+
+- Images built with Docker run unchanged on other tools like Podman, containerd and CRI-O.
+- You can push images not only to Docker Hub but to GitHub (ghcr.io), AWS ECR, Google Artifact Registry and more. They all speak the same spec.
+- Kubernetes is a manager that spreads hundreds or thousands of containers across servers and restarts them when they die. When Kubernetes 1.24 [removed](https://kubernetes.io/blog/2022/02/17/dockershim-faq/) its built-in Docker support (dockershim) in 2022 there was a lot of noise, but in practice almost nothing happened. Kubernetes runs OCI images through containerd, and images built with Docker are OCI images, so they kept running.
+
+## After OCI: putting anything in the box
+
+From here on it gets closer to developer territory. If you only want the big picture, skip to [the next section](#so-did-vms-disappear).
+
+Once the box was standardized, the industry kept adding standards the same way. They fall into three groups: what handles the box, what gets stuck on it, and what goes in it.
+
+**Handling the box: CRI (2016).** The [interface](https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/) that defines how Kubernetes talks to a container runtime (the program that actually starts containers). Before it, Docker and rkt were wired directly into Kubernetes' own code. containerd and CRI-O implement it, and it's part of why removing dockershim in 2022 was so uneventful, alongside OCI.
+
+**Stuck on the box: signatures and parts lists (OCI 1.1, 2024).** With the image and distribution specs [moving to 1.1](https://opencontainers.org/posts/blog/2024-03-13-image-and-distribution-1-1/), you can attach other files to an image as "belonging to this image". The usual ones are signatures and SBOMs (a list of the parts inside the image), like the shipping label and inspection sticker on a parcel. For checking that an image really came from who it claims, [Sigstore's cosign](https://blog.sigstore.dev/sigstore-openssf-graduation/) and the CNCF Notary Project have become the standard tools, and both attach their signatures next to the image this way.
+
+<img class="diagram" src={attach} alt="Attachments in OCI 1.1. A signature (who made it) and an SBOM (list of parts inside) hang off image sha256:9c2e41… like luggage tags, each recording its owner's fingerprint as the subject." width="768" height="270" />
+
+**In the box: things that aren't containers.** Registries are no longer just for container images. Helm charts, the install bundles for Kubernetes apps, are [pushed to OCI registries](https://helm.sh/docs/topics/registries/), and [ModelPack](https://www.cncf.io/projects/modelpack/), a spec for packaging AI models in OCI format, joined the CNCF in 2025. Kubernetes also gained [Image Volumes](https://kubernetes.io/blog/2025/04/29/kubernetes-v1-33-image-volume-beta/), which attach an OCI image to a pod (the unit Kubernetes runs containers in) as a bundle of files instead of running it, so model files and data can ship down the same road as images.
+
+## So did VMs disappear?
+
+No. Most of the time the two are stacked on top of each other.
+
+<img class="diagram" src={nesting} alt="VMs and containers stack. On a Mac, a Linux VM runs on macOS and containers run inside it. In the cloud, a physical server hosts several VMs (Kubernetes nodes) and containers run inside them." width="768" height="280" />
+
+- **Docker on a Mac actually runs inside a VM.** Containers share a Linux kernel, and macOS isn't Linux. So Docker Desktop starts a small, invisible Linux VM and runs the containers in it ([docs](https://docs.docker.com/desktop/features/vmm/)).
+- **Most containers in the cloud sit on VMs too.** Each Kubernetes node (a server that containers actually run on) is usually a VM like EC2. VMs keep companies and customers firmly apart, and inside them containers split apps up lightly.
+- **There are hybrids.** Since containers share a kernel, their walls are thinner than a VM's. AWS Lambda and Fargate, which run other people's code, put each workload in [Firecracker](https://aws.amazon.com/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/), a tiny VM that starts in 125 milliseconds. It's an attempt to get a VM's thick walls with a container's lightness.
+- **AI agents have sped this up.** More services now run AI-written code on the spot, and for code like that, a shared kernel makes a thin wall. In 2025 Kubernetes gained [agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox), an official subproject for running AI agents' code in isolation. It leaves the isolation itself to [gVisor and Kata Containers](https://cloud.google.com/blog/products/containers-kubernetes/agentic-ai-on-kubernetes-and-gke/). gVisor adds a second kernel layer in software; Kata wraps each pod in a small VM.
+- **Not even the cloud provider can look.** [Confidential Containers](https://www.cncf.io/blog/2026/07/22/confidential-containers-becomes-a-cncf-incubating-project/) put each pod in a VM whose memory is encrypted by the hardware, so even the cloud operator can't see inside. It became a CNCF incubating project in July 2026.
+
+## What comes next: WebAssembly
+
+The candidate people bring up most is WebAssembly (Wasm). In 2019 Docker's creator Solomon Hykes made waves with a [tweet](https://bytecodealliance.org/articles/ten-years-of-webassembly-a-retrospective) saying that if WASM+WASI had existed in 2008, he wouldn't have needed to create Docker.
+
+Wasm was originally an executable format for running programs fast in the browser. It's a small binary not tied to any CPU or operating system, and a program has to be granted access one by one before it can touch files or the network. WASI is the standard interface for using it outside the browser, on servers. No OS to carry around and no kernel to partition, so it's a step lighter than a container.
+
+<img class="diagram" src={weight} alt="What each one carries. A VM carries a guest OS, libraries and the app, and shares the hardware. A container carries libraries and the app, and shares the kernel. Wasm carries only the app (.wasm) and shares a Wasm runtime." width="768" height="290" />
+
+Hykes later [added](https://thenewstack.io/webassembly-wont-replace-docker-anytime-soon-docker-cto/) that the tweet was widely misunderstood and he didn't mean Wasm would replace Docker. The features server programs rely on are still arriving in the standard one at a time: [WASI 0.3](https://wasi.dev/releases/wasi-p3), with native async I/O, was only finalized in June 2026.
+
+The fun part is that Wasm ships in OCI boxes too. The CNCF has written up a [layout](https://tag-runtime.cncf.io/wgs/wasm/deliverables/wasm-oci-artifact/) for packaging Wasm modules as OCI artifacts, and work is under way to run them with existing tools like containerd and Podman. My guess is that whatever comes next will ride on the OCI road that's already been laid rather than lay a new one.
+
+## Summary
+
+| | What it divides | Size | Start | Walls |
+|---|---|---|---|---|
+| VM | The hardware (a whole extra OS) | Gigabytes | Tens of seconds | Thick |
+| Container | The inside of the OS (shared kernel) | Tens to hundreds of MB | About a second | Thin |
+
+- **VMs** were made to share expensive computers and became the basic unit of the cloud.
+- **Containers** came from asking "do we really need to carry the OS around every time?" The technology itself piled up bit by bit from 1979.
+- **Docker images** made packing and moving what goes inside a container easy, and that's what made containers everyone's technology.
+- **OCI** made that packing format something everyone decides together rather than one company. Thanks to it, whatever tool you build with, it runs anywhere. Today it's becoming a general-purpose box that holds signatures, AI models and Wasm too.
+
+For sixty years the problem stayed the same: "I want this program to run the same over there." What changed was how lightly we could do it, and whose rules we did it by.

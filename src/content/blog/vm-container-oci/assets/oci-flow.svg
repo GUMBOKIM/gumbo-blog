@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 250" role="img" aria-label="OCI 규격의 흐름. 빌드 도구(Docker, Podman, Buildah)가 이미지를 만들고, 이미지는 Image spec을 따른다. 레지스트리(Docker Hub, ghcr.io, ECR)에 push하고 pull하는 방법은 Distribution spec, 런타임(containerd, CRI-O, runc)이 이미지를 컨테이너로 실행하는 방법은 Runtime spec이 정한다." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <path d="M210,58 V48 H360 V58" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="285.0" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#58a6ff">Image spec</text>
+  <path d="M364,58 V48 H598 V58" fill="none" stroke="#56d3a3" stroke-width="1.5"/>
+  <text x="481.0" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#56d3a3">Distribution spec</text>
+  <path d="M602,58 V48 H752 V58" fill="none" stroke="#f85149" stroke-width="1.5"/>
+  <text x="677.0" y="38" font-size="12" font-weight="700" text-anchor="middle" fill="#f85149">Runtime spec</text>
+  <rect x="14" y="82" width="150" height="96" rx="6" fill="#30363d" stroke="#444c56"/>
+  <text x="89.0" y="106" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">빌드 도구</text>
+  <text x="89.0" y="130" font-size="11" text-anchor="middle" fill="#8b949e">Docker</text>
+  <text x="89.0" y="146" font-size="11" text-anchor="middle" fill="#8b949e">Podman</text>
+  <text x="89.0" y="162" font-size="11" text-anchor="middle" fill="#8b949e">Buildah</text>
+  <rect x="210" y="82" width="150" height="96" rx="6" fill="#132339" stroke="#58a6ff"/>
+  <text x="285.0" y="106" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">이미지</text>
+  <text x="285.0" y="130" font-size="11" text-anchor="middle" fill="#8b949e">manifest</text>
+  <text x="285.0" y="146" font-size="11" text-anchor="middle" fill="#8b949e">config</text>
+  <text x="285.0" y="162" font-size="11" text-anchor="middle" fill="#8b949e">레이어들</text>
+  <rect x="406" y="82" width="150" height="96" rx="6" fill="#14302a" stroke="#56d3a3"/>
+  <text x="481.0" y="106" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">레지스트리</text>
+  <text x="481.0" y="130" font-size="11" text-anchor="middle" fill="#8b949e">Docker Hub</text>
+  <text x="481.0" y="146" font-size="11" text-anchor="middle" fill="#8b949e">ghcr.io</text>
+  <text x="481.0" y="162" font-size="11" text-anchor="middle" fill="#8b949e">AWS ECR</text>
+  <rect x="602" y="82" width="150" height="96" rx="6" fill="#3d1f1f" stroke="#f85149"/>
+  <text x="677.0" y="106" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">런타임</text>
+  <text x="677.0" y="130" font-size="11" text-anchor="middle" fill="#8b949e">containerd</text>
+  <text x="677.0" y="146" font-size="11" text-anchor="middle" fill="#8b949e">CRI-O</text>
+  <text x="677.0" y="162" font-size="11" text-anchor="middle" fill="#8b949e">runc</text>
+  <path d="M167,130.0 L207,130.0" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M207,130.0 L200.7,133.0 L200.7,127.0 Z" fill="#8b949e"/>
+  <text x="187.0" y="122.0" font-size="10" text-anchor="middle" fill="#8b949e">만든다</text>
+  <path d="M363,130.0 L403,130.0" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M403,130.0 L396.7,133.0 L396.7,127.0 Z" fill="#8b949e"/>
+  <text x="383.0" y="122.0" font-size="10" text-anchor="middle" fill="#8b949e">push</text>
+  <path d="M559,130.0 L599,130.0" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M599,130.0 L592.7,133.0 L592.7,127.0 Z" fill="#8b949e"/>
+  <text x="579.0" y="122.0" font-size="10" text-anchor="middle" fill="#8b949e">pull</text>
+  <text x="14" y="212" font-size="11" text-anchor="start" fill="#8b949e">OCI는 칸과 칸 사이의 약속(문서)이다. 도구가 아니다.</text>
+  <text x="14" y="230" font-size="11" text-anchor="start" fill="#8b949e">약속만 지키면 칸마다 아무 도구나 바꿔 끼울 수 있다. 도커로 만들고 containerd로 돌려도 된다.</text>
+</svg>
