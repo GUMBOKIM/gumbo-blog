@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 350" role="img" aria-label="파일 하나가 검색되기까지. 네이버 MYBOX에서 바뀐 파일만 받고, 글자를 읽고, 700자씩 자른 뒤 뜻 벡터(KURE-v3)와 낱말 색인(BM25) 두 가지로 색인해 SQLite 파일 하나에 넣는다. 그림과 스캔은 Claude OCR로 읽는다." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+  <rect x="150" y="20" width="604" height="236" rx="12" fill="none" stroke="#56d3a3" stroke-dasharray="4 3"/>
+  <text x="166" y="42" font-size="12" font-weight="700" text-anchor="start" fill="#56d3a3">내 맥 안에서</text>
+  <rect x="14" y="60" width="116" height="90" rx="10" fill="#132339" stroke="#58a6ff"/>
+  <text x="72.0" y="101" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">MYBOX</text>
+  <text x="72.0" y="119" font-size="12" text-anchor="middle" fill="#8b949e">원본 문서</text>
+  <rect x="166" y="60" width="116" height="90" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="224.0" y="92" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">받기</text>
+  <text x="224.0" y="110" font-size="12" text-anchor="middle" fill="#8b949e">3시간마다</text>
+  <text x="224.0" y="128" font-size="12" text-anchor="middle" fill="#8b949e">바뀐 것만</text>
+  <rect x="300" y="60" width="116" height="90" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="358.0" y="92" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">읽기</text>
+  <text x="358.0" y="110" font-size="12" text-anchor="middle" fill="#8b949e">HWP·PDF·PPT</text>
+  <text x="358.0" y="128" font-size="12" text-anchor="middle" fill="#8b949e">→ 글자 (kordoc)</text>
+  <rect x="434" y="60" width="116" height="90" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="492.0" y="92" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">자르기</text>
+  <text x="492.0" y="110" font-size="12" text-anchor="middle" fill="#8b949e">700자씩</text>
+  <text x="492.0" y="128" font-size="12" text-anchor="middle" fill="#8b949e">100자 겹치게</text>
+  <path d="M132,105 L162,105" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M162,105 L155.7,108.0 L155.7,102.0 Z" fill="#8b949e"/>
+  <path d="M284,105 L296,105" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M296,105 L289.7,108.0 L289.7,102.0 Z" fill="#8b949e"/>
+  <path d="M418,105 L430,105" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M430,105 L423.7,108.0 L423.7,102.0 Z" fill="#8b949e"/>
+  <rect x="578" y="56" width="162" height="44" rx="8" fill="#14302a" stroke="#56d3a3"/>
+  <text x="659.0" y="74" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">뜻으로 찾기</text>
+  <text x="659.0" y="91" font-size="11" text-anchor="middle" fill="#8b949e">KURE-v3 임베딩</text>
+  <rect x="578" y="110" width="162" height="44" rx="8" fill="#2e2614" stroke="#d29922"/>
+  <text x="659.0" y="128" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">낱말로 찾기</text>
+  <text x="659.0" y="145" font-size="11" text-anchor="middle" fill="#8b949e">BM25 (SQLite FTS5)</text>
+  <path d="M552,100 L574,80" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M574,80 L571.4,86.5 L567.3,82.0 Z" fill="#8b949e"/>
+  <path d="M552,110 L574,130" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M574,130 L567.3,128.0 L571.4,123.5 Z" fill="#8b949e"/>
+  <rect x="434" y="184" width="306" height="54" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="587.0" y="207" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">SQLite 파일 하나</text>
+  <text x="587.0" y="224" font-size="11" text-anchor="middle" fill="#8b949e">글자 · 조각 · 벡터 · 대화 기록</text>
+  <path d="M659,156 L659,180" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M659,180 L656.0,173.7 L662.0,173.7 Z" fill="#8b949e"/>
+  <rect x="286" y="280" width="144" height="56" rx="10" fill="#251a3a" stroke="#bc8cff"/>
+  <text x="358.0" y="304" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">Claude OCR</text>
+  <text x="358.0" y="321" font-size="11" text-anchor="middle" fill="#8b949e">구독으로</text>
+  <path d="M358,278 L358,154" stroke="#bc8cff" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M358,160 L358,154" stroke="#bc8cff" stroke-width="1.5"/>
+  <path d="M358,154 L361.0,160.3 L355.0,160.3 Z" fill="#bc8cff"/>
+  <text x="350" y="210" font-size="11" text-anchor="end" fill="#bc8cff">그림·스캔만</text>
+  <text x="450" y="312" font-size="11" text-anchor="start" fill="#8b949e">← OCR할 그림은 맥 밖(Anthropic)으로 나간다</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 290" role="img" aria-label="질문 하나가 답이 되기까지. 뜻으로 60개, 낱말로 60개를 찾아 순위를 합치고(RRF), 위쪽 30개를 리랭커가 질문과 하나씩 맞대어 다시 줄 세운다. 관련도가 낮은 조각은 빼고 최대 12개를 Claude, Codex, Gemini 중 고른 AI에게 넘긴다. AI는 모자라면 더 찾기·더 읽기 도구를 직접 쓰고, 출처 번호가 달린 답을 돌려준다." font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif">
+<g transform="translate(0,-24)">
+  <rect x="14" y="40" width="104" height="100" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="66.0" y="86" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">질문</text>
+  <text x="66.0" y="104" font-size="12" text-anchor="middle" fill="#8b949e">폰 브라우저</text>
+  <rect x="146" y="40" width="150" height="46" rx="8" fill="#14302a" stroke="#56d3a3"/>
+  <text x="221.0" y="59" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">뜻이 비슷한</text>
+  <text x="221.0" y="76" font-size="11" text-anchor="middle" fill="#8b949e">벡터 60개</text>
+  <rect x="146" y="94" width="150" height="46" rx="8" fill="#2e2614" stroke="#d29922"/>
+  <text x="221.0" y="113" font-size="13" font-weight="700" text-anchor="middle" fill="#c9d1d9">같은 낱말</text>
+  <text x="221.0" y="130" font-size="11" text-anchor="middle" fill="#8b949e">BM25 60개</text>
+  <path d="M120,80 L142,63" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M142,63 L138.9,69.3 L135.2,64.4 Z" fill="#8b949e"/>
+  <path d="M120,100 L142,117" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M142,117 L135.2,115.6 L138.9,110.7 Z" fill="#8b949e"/>
+  <rect x="324" y="40" width="128" height="100" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="388.0" y="77" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">순위 합치기</text>
+  <text x="388.0" y="95" font-size="12" text-anchor="middle" fill="#8b949e">둘 다 위면</text>
+  <text x="388.0" y="113" font-size="12" text-anchor="middle" fill="#8b949e">맨 위로 (RRF)</text>
+  <path d="M298,63 L320,80" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M320,80 L313.2,78.6 L316.9,73.7 Z" fill="#8b949e"/>
+  <path d="M298,117 L320,100" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M320,100 L316.9,106.3 L313.2,101.4 Z" fill="#8b949e"/>
+  <rect x="480" y="40" width="128" height="100" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="544.0" y="77" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">다시 줄 세우기</text>
+  <text x="544.0" y="95" font-size="12" text-anchor="middle" fill="#8b949e">위 30개를 질문과</text>
+  <text x="544.0" y="113" font-size="12" text-anchor="middle" fill="#8b949e">하나씩 맞대기</text>
+  <path d="M454,90 L476,90" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M476,90 L469.7,93.0 L469.7,87.0 Z" fill="#8b949e"/>
+  <rect x="636" y="40" width="118" height="100" rx="10" fill="#30363d" stroke="#444c56"/>
+  <text x="695.0" y="77" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">걸러 내기</text>
+  <text x="695.0" y="95" font-size="12" text-anchor="middle" fill="#8b949e">관련 낮으면 빼고</text>
+  <text x="695.0" y="113" font-size="12" text-anchor="middle" fill="#8b949e">최대 12조각</text>
+  <path d="M610,90 L632,90" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M632,90 L625.7,93.0 L625.7,87.0 Z" fill="#8b949e"/>
+  <path d="M695,142 L695,190" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M695,182 L695,190" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M695,190 L692.0,183.7 L698.0,183.7 Z" fill="#8b949e"/>
+  <rect x="400" y="194" width="354" height="110" rx="10" fill="#251a3a" stroke="#bc8cff"/>
+  <text x="577.0" y="236" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">AI가 읽고 답함</text>
+  <text x="577.0" y="254" font-size="12" text-anchor="middle" fill="#8b949e">Claude · Codex · Gemini 중 골라서</text>
+  <text x="577.0" y="272" font-size="12" text-anchor="middle" fill="#8b949e">모자라면 직접 더 찾기·더 읽기 (MCP)</text>
+  <circle cx="428.8" cy="232" r="2.64" fill="#bc8cff"/>
+  <circle cx="443.2" cy="232" r="2.64" fill="#bc8cff"/>
+  <path d="M431.2,238.0 Q436,242.8 440.8,238.0" fill="none" stroke="#bc8cff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="424.0" cy="238.0" r="2.88" fill="#ff7b9c" fill-opacity="0.45"/>
+  <circle cx="448.0" cy="238.0" r="2.88" fill="#ff7b9c" fill-opacity="0.45"/>
+  <rect x="14" y="194" width="350" height="110" rx="10" fill="#132339" stroke="#58a6ff"/>
+  <text x="189.0" y="236" font-size="14" font-weight="700" text-anchor="middle" fill="#c9d1d9">답 + 출처 칩</text>
+  <text x="189.0" y="254" font-size="12" text-anchor="middle" fill="#8b949e">[1] [3]을 누르면 그 문서의</text>
+  <text x="189.0" y="272" font-size="12" text-anchor="middle" fill="#8b949e">해당 부분이 강조돼 열림</text>
+  <path d="M398,249 L368,249" stroke="#8b949e" stroke-width="1.5"/>
+  <path d="M368,249 L374.3,246.0 L374.3,252.0 Z" fill="#8b949e"/>
+</g>
+</svg>

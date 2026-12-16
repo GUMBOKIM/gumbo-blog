@@ -1,0 +1,141 @@
+---
+title: "A small RAG on my home Mac: asking 4,100 of my wife's work documents"
+description: 'A document search and Q&A app built from one SQLite file and the three AI subscriptions I was already paying for'
+category: dev
+date: 2026-12-16
+---
+
+import idea from './assets/rag-idea-en.svg?url';
+import pipeline from './assets/pipeline-en.svg?url';
+import answer from './assets/answer-flow-en.svg?url';
+
+My wife's job is training new employees. Over the years she has piled up about 4,100 work files, around 27 GB, in Naver MYBOX (a Korean cloud drive): training material, guidelines, lecture slides and forms. About 1,400 are PDFs and about 1,100 are photos and scans. The rest is a mix of Hangul word processor (HWP), PowerPoint, Excel and Word.
+
+The problem is finding things. MYBOX search mostly works on file names, and a name like `training_final_REALLY_final(2).pptx` says nothing about what is inside. Photographed material is even worse. She wanted to ask "which file had that?" straight from her phone, so I built an app for it.
+
+## What is RAG?
+
+If you ask ChatGPT to "find the new hire training material on data privacy", it has no idea. It has never seen the document. You also can't paste 4,100 files into every question.
+
+So the work is split in two. First, **find** only the parts of my documents that relate to the question. Then hand those parts to an AI along with the question and let it **read and answer**. This is called RAG (Retrieval-Augmented Generation). Think of it as an open-book exam: instead of making the AI memorize the whole book, you open it to the right page.
+
+<img class="diagram" src={idea} alt="RAG in one picture. When a question comes in, my Mac first finds a few relevant document pieces, then hands those pieces and the question to an AI, which answers from them with source numbers. Like an open-book exam." width="768" height="250" />
+
+The AI answers from those pieces and marks which ones it used with numbers like `[1]` and `[3]`. Tapping a number opens that document with the relevant part highlighted, and the original file is one tap away from there. When it answers from general knowledge instead of the documents, it has to say so. For work documents, "this document says so" matters far more than "the AI says so", so I spent the most care here.
+
+## Keep the structure simple
+
+I built a RAG system once at a previous company. Back then I tried the vector database [Weaviate](https://weaviate.io), and tried mixing meaning-based and word-based search in the search server [Elasticsearch](https://www.elastic.co/elasticsearch). I also swapped embedding models and rerankers (both explained below) in and out, and all of it meant quite a few separate servers to run.
+
+This time there are two users and only a few thousand files, so I started by looking for a much simpler way to build the same thing. At this size, hardly any separate servers were needed.
+
+- The server runs on [Bun](https://bun.sh). It runs TypeScript directly and ships with SQLite, so there is almost nothing else to install.
+- Storage is **one SQLite file**. Extracted text, the small pieces, a vector for each piece and the chat history all live there. Backup means writing out one file with SQLite's `VACUUM INTO`.
+- No separate vector database either. Vector search happens inside SQLite too (more on that below).
+- It runs on one Mac at home, and the phone connects through a browser.
+
+## How a file becomes searchable
+
+<img class="diagram" src={pipeline} alt="How a file becomes searchable. Download only changed files from Naver MYBOX, extract the text, cut it into 700-character pieces, and index them two ways, as meaning vectors (KURE-v3) and as words (BM25), all in one SQLite file. Images and scans are read by Claude OCR." width="768" height="350" />
+
+1. **Download**: every 3 hours, fetch only the files that changed in MYBOX. Once a day, scan the whole folder to catch anything missed.
+2. **Read**: HWP, PDF, PowerPoint, Word and Excel go through [kordoc](https://www.npmjs.com/package/kordoc). Having one library that also reads HWP helped a lot. Photos, scanned PDFs and images inside documents go through OCR (reading text out of images), covered below.
+3. **Cut**: split the text into pieces of about 700 characters, preferring paragraph breaks, with 100 characters of overlap so less context gets cut off.
+4. **Index**: each piece is indexed two ways.
+   - **By meaning**: an embedding model turns each piece into a vector. Pieces that mean similar things end up close together even when the wording differs.
+   - **By words**: SQLite's built-in full-text search (FTS5). It scores pieces by how well the question's words appear in them (BM25). This side is better at product names, numbers and proper nouns, where the exact characters have to match.
+
+## How a question becomes an answer
+
+<img class="diagram" src={answer} alt="How a question becomes an answer. Find 60 pieces by meaning and 60 by words, merge the rankings (RRF), then a reranker compares the top 30 with the question one by one. Weak pieces are dropped and up to 12 go to the chosen AI (Claude, Codex or Gemini). If that is not enough, it uses search and read tools, and returns an answer with source numbers." width="768" height="290" />
+
+- Find 60 pieces by meaning and 60 by words, then merge the two rankings ([RRF](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf)). Pieces that rank high in both rise to the top. The word index works in three-character units, so two-character Korean words get a separate scan.
+- A reranker then compares the top 30 with the question one by one and reorders them.
+- Pieces with low relevance are dropped. At first I always sent 12 pieces, even for unrelated questions, and the AI would force them into its answer.
+- What remains goes to the AI. If it decides that isn't enough, it can call tools to search again or read the surrounding text. That works through [MCP](https://modelcontextprotocol.io), a standard way for an AI to call an app's features.
+
+## My Mac and the two models
+
+The server is my old MacBook Pro (M1 Max, 32 GB memory). These days it stays on at home as a homelab and runs odds and ends. I develop on my current MacBook Pro (M5 Pro, 48 GB). On a Mac the CPU and GPU share memory, so models can run on the GPU (Metal) without a separate graphics card.
+
+Two models run on the Mac. They look like they do similar jobs, but they work differently. Both are loaded with [node-llama-cpp](https://node-llama-cpp.withcat.ai) as model files shrunk to 8 bits for running (GGUF).
+
+**Embedding model: [KURE-v3](https://huggingface.co/nlpai-lab/KURE-v3)**
+
+It turns text into a coordinate of 2,048 numbers. Texts with similar meaning land close together. Document pieces are converted ahead of time, and when a question arrives only the question gets converted, then the closest pieces are picked. Because most of the work is done in advance, it's fast. Think of a library shelving similar books near each other.
+
+- A Korean and English retrieval model released by Korea University's NLP lab. 1.1 billion parameters, 1.2 GB file.
+- I picked it because it ranks near the top of the Korean retrieval benchmark (MTEB Korean retrieval).
+- It is trained so you can keep only the first 1,024 numbers, so I use half. That halves storage and the work of comparing coordinates during search.
+- Measured on my dev MacBook (M5 Pro), a 700-character piece took about 46 ms and a question about 8 ms.
+
+**Reranker: [bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3)**
+
+It reads the question and a piece together as a pair and scores from 0 to 1 how well the piece fits the question. Reading both together makes it more accurate than embeddings, but it has to reread every piece for every question, so it's slow. It's like pulling 30 books from the nearby shelves, then having a librarian open just those 30 and choose again.
+
+- A multilingual model released by BAAI, with 570 million parameters.
+- It rescores only the top 30, not everything. That adds about 1.4 seconds per search, and the order got noticeably better.
+- Pieces scoring below 0.2 are not sent to the AI. The "drop low-relevance pieces" step above uses this score.
+
+## Vectors inside SQLite too
+
+At first I kept all 73,000 vectors in memory and computed, one by one in JavaScript, how similar each was to the question vector. That works fine at this size. Then I decided ending with "just SQLite" would be cleaner and switched to the SQLite extension [sqlite-vec](https://github.com/asg017/sqlite-vec). The SQLite that ships with macOS can't load extensions, so I had to point Bun at a Homebrew SQLite, a one-line change.
+
+Comparing the same 10 questions on the homelab (M1 Max):
+
+| | In memory, JS | sqlite-vec |
+|---|---:|---:|
+| One vector search (average) | 87 ms | 30 ms |
+| Process memory after 10 searches | 930 MB | 15 MB |
+| Top 60 list | baseline | 100% match |
+
+Memory was measured on the benchmark script. sqlite-vec reads the DB file through the operating system's memory mapping (mmap), so that part barely shows up as process memory. No re-embedding was needed, and copying the stored vectors into the new table took about 10 seconds.
+
+## The AI runs on subscriptions I already pay for
+
+The answering AI runs on my existing subscriptions instead of API keys. Right now I pay for:
+
+- Claude Ultra
+- ChatGPT Plus
+- Google AI Pro
+
+Calling them without an API works because all three companies let you use their terminal coding tools with a subscription login. Log in once on the Mac, and the app runs those tools in the background and takes their answers.
+
+- **Claude**: through Anthropic's [Claude Agent SDK](https://docs.claude.com/en/docs/agent-sdk/overview). The SDK runs the logged-in Claude Code under the hood, so it uses the subscription. Starting it up takes a moment, so one instance is launched before a question arrives, and the first characters show up in about 0.7 seconds. OCR hands images to `claude -p` (a mode that asks once and exits, with no chat screen).
+- **Codex**: `codex exec`, run once per question, read-only with shell commands turned off.
+- **Gemini**: Antigravity CLI launched as `agy acp`, talking over [ACP](https://agentclientprotocol.com) (a protocol between agents and apps).
+
+For every question, each tool receives the app's MCP address and uses the same document tools (search again, read more, list a folder). You pick one of the three on screen. Nothing is billed per token, so asking a lot doesn't hurt.
+
+Hooking a personal subscription up to an app someone else uses is a gray area in the terms, though. If it becomes a problem, all the code that calls the AI lives in one place, so I can switch to API keys or a local model.
+
+Subscriptions also have usage limits. Reading documents for the first time burns a fair share through OCR, so document reading pauses when Claude usage passes 60%. Between 2 and 9 a.m. it goes up to 80%, but only when the limit resets before morning. Answering questions keeps working within whatever is left.
+
+## Claude was the best at reading photos
+
+More than 1,100 of the 4,100 files are photos and scans, so OCR mattered. I started with Apple Vision, which is free and built into the Mac. Then I ran the same files through Apple Vision and Claude side by side, and the gap was large. Apple Vision often dropped whole lines or scrambled tables. Claude kept tables as tables and even read a fair amount of handwriting. I took Apple Vision out and now use only Claude.
+
+Claude is told to copy the text as is and add one last line describing what the image is. Thanks to that line, photos with almost no text still show up in search. Results are saved by image, so the same image never uses up the limit twice.
+
+## Who gets in, and what goes out
+
+These are work documents, so not just anyone should get in. I also didn't want to open a port on my home router and put the server straight on the internet. So I added two things.
+
+- **[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)**: the Mac opens a connection out to Cloudflare, and outside requests come in only through that. No router ports are opened and my home IP stays hidden. The server itself only accepts connections from inside the Mac.
+- **[Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/)**: a second gatekeeper in front of the tunnel. Only two people are allowed in, my wife and me. Nobody else even reaches the app.
+
+Files are downloaded to the Mac, and all the search work (embeddings, word index, reranking) happens there too. What does leave:
+
+- When answering: the question, the earlier conversation and the chosen document pieces go to the selected AI company (Anthropic, OpenAI or Google). If the AI uses web search, the search terms go out too.
+- When reading documents: images for OCR go to Anthropic.
+
+## Where it stands
+
+Three days in, 3,909 of 4,110 files (95%) are searchable. Of those, 86 whose contents can't be read, like videos, are found by name only. That comes to about 73,000 pieces. OCR is working through the remaining 196 while saving usage, and 5 files that are encrypted or broken couldn't be read.
+
+Some things still need work:
+
+- Two-character words are found by a separate scan for now. Indexing words by morpheme would be faster and give them proper scores.
+- Build an evaluation set of 20 to 30 real questions and compare every search change against it.
+
+Once she has used it for a few months, I'll come back with numbers on how well it actually works.
