@@ -83,7 +83,7 @@ Using a laptop as the server had its own problem. After everything was submitted
 
 **I met people I'd learned from.** The judges were ZeroCho (Hyunyoung Cho) and Hyangro (Dongwook Lee), well-known developers in the Korean dev community. When I was studying to become a developer I learned a lot from their courses and writing, so seeing them in person was a real highlight.
 
-**My teammates inspired me.** Apart from me, our team was one developer just starting out and two students. They all thought hard about what to build and how, and they were good.
+**My teammates inspired me.** We were three developers and one designer. Apart from me, the two developers were students, and the designer was in their first year on the job. They all thought hard about what to build and how, and they were good.
 
 **The room was buzzing.** Seeing the venue packed with people, I could tell everyone wants to build something with AI.
 
@@ -103,7 +103,7 @@ Using a laptop as the server had its own problem. After everything was submitted
 
 **People made the calls.** Which stack to use, what to do when something breaks and how to deploy fast weren't things the AI decided for us.
 
-**Splitting the work became a job of its own.** One person with an AI can produce several screens in minutes, so four people each working with their own AI quickly end up touching the same things. Once we had a first version, everyone kept opening PRs, and since I had the most experience, I merged them, resolved the conflicts and made the calls.
+**Splitting the work became a job of its own.** One person with an AI can produce several screens in minutes, so four people each working with their own AI quickly end up touching the same things. So I gathered the plan, the requirements and every decision in one place in Notion, so teammates and their AIs all worked from the same context. I also set up the repo structure and how we'd merge work through PRs. Once we had a first version, everyone kept opening PRs, and since I had the most experience, I merged them, resolved the conflicts and made the calls.
 
 ### Where it still falls short
 
