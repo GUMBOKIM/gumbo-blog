@@ -1,0 +1,73 @@
+---
+title: "Put tini in the PID 1 seat: cleaning up zombie Chrome processes"
+description: Why zombie processes piled up in my Playwright container, and what tini, a tiny init program, does about them
+category: dev
+date: 2026-12-23
+draft: true
+---
+
+import reaping from './assets/reaping-en.svg?url';
+
+A scraper container of mine that opens Chrome on a schedule with Playwright was gaining about 1,600 zombie processes a day. The code that closes the browser was fine. Adding [tini](https://github.com/krallin/tini) to the Dockerfile brought it to zero.
+
+## What tini does
+
+tini is a very small init program made to sit in a container's PID 1 seat. It starts your app as a child and then does two things.
+
+1. **It reaps zombies.** When a process that lost its parent is handed over and exits, tini cleans it up.
+2. **It forwards signals.** Signals such as `SIGTERM` are passed on to your app.
+
+On a typical Linux server an init such as systemd is PID 1. In a container, PID 1 is whatever you put in `CMD` or `ENTRYPOINT`, and ordinary apps don't know how to do this job.
+
+## Why the zombies piled up
+
+A finished process stays in the process table until its parent reads its exit code. In that state it is a zombie. If the parent exits first, the remaining children are normally handed to PID 1.
+
+My container used `CMD ["node", "dist/main.js"]`, so `node` was PID 1. When Chrome closes, two of its helper processes, called zygotes, are handed to `node`. `node` only reaps children it started itself, so those two stay behind as zombies.
+
+<img class="diagram" src={reaping} alt="What PID 1 in the container changes. Before (node is PID 1): when Chrome exits, two leftover processes are handed to node, which never reaps them, so they pile up as zombies. After (tini is PID 1): the two leftovers are handed to tini, which reaps them right away, leaving zero." width="768" height="230" />
+
+## Adding it
+
+On Debian-based images, install it with apt. The app code stays the same.
+
+```dockerfile
+RUN apt-get update && apt-get install -y tini \
+    && rm -rf /var/lib/apt/lists/*
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["node", "dist/main.js"]
+```
+
+I opened and closed Chrome six times in the same image and counted zombies.
+
+| Times Chrome was opened and closed | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| `node` as PID 1 | 2 | 4 | 6 | 8 | 10 | 12 |
+| `tini` as PID 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Shutdown gets faster too
+
+If PID 1 hasn't registered a handler for `SIGTERM`, Linux ignores the signal. So with `node` as PID 1, `docker stop` waits out its full time limit and then kills the container. I timed it with a script that has no signal handler.
+
+| | Time to stop (`docker stop -t 15`) | Exit code |
+|---|---|---|
+| `node` as PID 1 | 15.1 s | 137 (killed) |
+| `tini` as PID 1 | immediate | 143 (ended by SIGTERM) |
+
+If your app has to finish its work before stopping, it still needs its own `SIGTERM` handling.
+
+## Without changing the image
+
+- **Docker**: `docker run --init`, or `init: true` in Compose. The [Playwright docs](https://playwright.dev/docs/docker) recommend `--init` too.
+- **Kubernetes**: there is no equivalent of `--init`. With [`shareProcessNamespace: true`](https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/) the pause container becomes PID 1 and does the reaping, but containers in the pod can see each other's processes. I haven't tried it myself.
+
+## Check your own containers
+
+This counts zombies by parent process:
+
+```bash
+ps axo stat=,ppid=,comm= | awk '$1 ~ /^Z/ {print $2, $3}' | sort | uniq -c | sort -rn | head
+```
+
+One or two showing up briefly is normal. A number that keeps growing under one parent is a problem. If your app **starts other processes**, such as Chrome, ffmpeg or shell scripts, putting tini in the PID 1 seat is the safer choice.
