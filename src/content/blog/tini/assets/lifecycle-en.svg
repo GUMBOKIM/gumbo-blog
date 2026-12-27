@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="216" viewBox="0 0 768 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lifecycle-en-title lifecycle-en-desc" id="lifecycle-en-root">
+        <title id="lifecycle-en-title">The life of a zombie process</title>
+        <desc id="lifecycle-en-desc">When a process exits it stays listed as a zombie holding its exit code until the parent reads it with wait; if the parent never does, it stays a zombie.</desc>
+        <defs>
+      <style>#lifecycle-en-root { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #ededed; }
+      #lifecycle-en-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#lifecycle-en-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="lifecycle-en-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9c9c9"/></marker>
+          <marker id="lifecycle-en-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2abc89"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#1d1f20"/>
+        <line x1="54" y1="136" x2="100" y2="136" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#lifecycle-en-arrow)"/>
+        <line x1="244" y1="136" x2="308" y2="136" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#lifecycle-en-arrow)"/>
+        <line x1="452" y1="136" x2="516" y2="136" stroke="#2abc89" stroke-width="1.2" marker-end="url(#lifecycle-en-arrow-accent)"/>
+        <line x1="660" y1="136" x2="708" y2="136" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#lifecycle-en-arrow)"/>
+        <path d="M356,96 V68 Q356,60 364,60 H396 Q404,60 404,68 V94" fill="none" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#lifecycle-en-arrow)"/>
+        <rect x="61" y="116" width="32" height="12" rx="2" fill="#1d1f20"/>
+        <text x="77" y="125" fill="#c9c9c9" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">FORK</text>
+        <rect x="260" y="116" width="32" height="12" rx="2" fill="#1d1f20"/>
+        <text x="276" y="125" fill="#c9c9c9" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">EXIT</text>
+        <rect x="462" y="116" width="44" height="12" rx="2" fill="#1d1f20"/>
+        <text x="484" y="125" fill="#2abc89" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">WAIT()</text>
+        <rect x="350" y="40" width="60" height="12" rx="2" fill="#1d1f20"/>
+        <text x="380" y="49" fill="#c9c9c9" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">NO WAIT()</text>
+        <circle cx="48" cy="136" r="6" fill="#ededed"/>
+        <rect x="100" y="96" width="144" height="80" rx="8" fill="#1d1f20"/>
+        <rect x="100" y="96" width="144" height="80" rx="8" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="172" y="134" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Running</text>
+        <text x="172" y="150" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">ps: R / S</text>
+        <rect x="308" y="96" width="144" height="80" rx="8" fill="#1d1f20"/>
+        <rect x="308" y="96" width="144" height="80" rx="8" fill="#2abc89" stroke="#2abc89" stroke-width="1" fill-opacity="0.10"/>
+        <text x="380" y="134" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Zombie</text>
+        <text x="380" y="150" fill="#2abc89" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">ps: Z &lt;defunct&gt;</text>
+        <rect x="516" y="96" width="144" height="80" rx="8" fill="#1d1f20"/>
+        <rect x="516" y="96" width="144" height="80" rx="8" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="588" y="134" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Gone</text>
+        <text x="588" y="150" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">not in ps</text>
+        <circle cx="716" cy="136" r="8" fill="none" stroke="#ededed" stroke-width="1"/>
+        <circle cx="716" cy="136" r="5" fill="#ededed"/>
+      </svg>

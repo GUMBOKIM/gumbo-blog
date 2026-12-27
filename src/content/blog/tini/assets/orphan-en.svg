@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="312" viewBox="0 0 768 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orphan-en-title orphan-en-desc" id="orphan-en-root">
+        <title id="orphan-en-title">PID 1 adopts orphans</title>
+        <desc id="orphan-en-desc">When a parent exits first, PID 1 becomes the new parent of the remaining child and has to clean it up when it exits.</desc>
+        <defs>
+      <style>#orphan-en-root { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #ededed; }
+      #orphan-en-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#orphan-en-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="orphan-en-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9c9c9"/></marker>
+          <marker id="orphan-en-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2abc89"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#1d1f20"/>
+        <line x1="196" y1="128" x2="196" y2="156" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#orphan-en-arrow)"/>
+        <line x1="196" y1="204" x2="196" y2="232" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#orphan-en-arrow)"/>
+        <line x1="572" y1="128" x2="572" y2="232" stroke="#2abc89" stroke-width="1.2" marker-end="url(#orphan-en-arrow-accent)"/>
+        <rect x="40" y="40" width="52" height="16" rx="2" fill="none" stroke="#3f4346" stroke-width="0.8"/>
+        <text x="66" y="51" fill="#c9c9c9" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.18em">BEFORE</text>
+        <text x="100" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">Before the parent exits</text>
+        <rect x="416" y="40" width="44" height="16" rx="2" fill="none" stroke="#3f4346" stroke-width="0.8"/>
+        <text x="438" y="51" fill="#c9c9c9" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.18em">AFTER</text>
+        <text x="468" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">After the parent exits</text>
+        <rect x="580" y="174" width="44" height="12" rx="2" fill="#1d1f20"/>
+        <text x="584" y="183" fill="#2abc89" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.08em">ADOPTS</text>
+        <rect x="108" y="80" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="108" y="80" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="102" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">PID 1</text>
+        <text x="196" y="118" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">init</text>
+        <rect x="108" y="156" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="108" y="156" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="178" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Parent</text>
+        <text x="196" y="194" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">PID 120</text>
+        <rect x="108" y="232" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="108" y="232" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="254" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Child</text>
+        <text x="196" y="270" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">PID 121 · PPID 120</text>
+        <rect x="484" y="80" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="484" y="80" width="176" height="48" rx="6" fill="#2abc89" stroke="#2abc89" stroke-width="1" fill-opacity="0.10"/>
+        <text x="572" y="102" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">PID 1</text>
+        <text x="572" y="118" fill="#2abc89" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">init</text>
+        <rect x="484" y="232" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="484" y="232" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="572" y="254" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Child</text>
+        <text x="572" y="270" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">PID 121 · PPID 1</text>
+      </svg>
