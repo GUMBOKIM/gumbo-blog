@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="320" viewBox="0 0 768 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="server-vs-container-title server-vs-container-desc" id="server-vs-container-root">
+        <title id="server-vs-container-title">일반 서버와 컨테이너의 1번 프로세스</title>
+        <desc id="server-vs-container-desc">일반 서버에서는 init인 systemd가 1번이지만, 컨테이너에서는 내 앱인 node가 1번이고 그 아래에 크롬과 zygote 두 개가 있다.</desc>
+        <defs>
+      <style>#server-vs-container-root { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #ededed; }
+      #server-vs-container-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#server-vs-container-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="server-vs-container-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9c9c9"/></marker>
+          <marker id="server-vs-container-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2abc89"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#1d1f20"/>
+        <line x1="196" y1="132" x2="196" y2="152" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="84" y1="152" x2="308" y2="152" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="84" y1="152" x2="84" y2="172" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="196" y1="152" x2="196" y2="172" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="308" y1="152" x2="308" y2="172" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="572" y1="132" x2="572" y2="172" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="572" y1="212" x2="572" y2="228" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="508" y1="228" x2="636" y2="228" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="508" y1="228" x2="508" y2="240" stroke="#c9c9c9" stroke-width="1"/>
+        <line x1="636" y1="228" x2="636" y2="240" stroke="#c9c9c9" stroke-width="1"/>
+        <text x="40" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">일반 서버</text>
+        <text x="416" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">컨테이너</text>
+        <rect x="116" y="80" width="160" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="116" y="80" width="160" height="52" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="103" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">systemd</text>
+        <text x="196" y="121" fill="#99a1af" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">1번 · init</text>
+        <rect x="40" y="172" width="88" height="40" rx="6" fill="#1d1f20"/>
+        <rect x="40" y="172" width="88" height="40" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="84" y="197" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">sshd</text>
+        <rect x="152" y="172" width="88" height="40" rx="6" fill="#1d1f20"/>
+        <rect x="152" y="172" width="88" height="40" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="197" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">nginx</text>
+        <rect x="264" y="172" width="88" height="40" rx="6" fill="#1d1f20"/>
+        <rect x="264" y="172" width="88" height="40" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="308" y="197" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">cron</text>
+        <rect x="492" y="80" width="160" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="492" y="80" width="160" height="52" rx="6" fill="#2abc89" stroke="#2abc89" stroke-width="1" fill-opacity="0.10"/>
+        <text x="572" y="103" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">node</text>
+        <text x="572" y="121" fill="#2abc89" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">1번 · 내 앱</text>
+        <rect x="512" y="172" width="120" height="40" rx="6" fill="#1d1f20"/>
+        <rect x="512" y="172" width="120" height="40" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="572" y="197" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">크롬</text>
+        <rect x="456" y="240" width="104" height="40" rx="6" fill="#1d1f20"/>
+        <rect x="456" y="240" width="104" height="40" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="508" y="265" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">zygote</text>
+        <rect x="584" y="240" width="104" height="40" rx="6" fill="#1d1f20"/>
+        <rect x="584" y="240" width="104" height="40" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="636" y="265" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">zygote</text>
+      </svg>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="312" viewBox="0 0 768 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orphan-title orphan-desc" id="orphan-root">
+        <title id="orphan-title">고아는 1번 프로세스가 넘겨받는다</title>
+        <desc id="orphan-desc">부모가 먼저 끝나면 남은 자식은 1번 프로세스가 새 부모로 넘겨받고, 자식이 끝나면 1번이 대신 치워야 한다.</desc>
+        <defs>
+      <style>#orphan-root { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #ededed; }
+      #orphan-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#orphan-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="orphan-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9c9c9"/></marker>
+          <marker id="orphan-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2abc89"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#1d1f20"/>
+        <line x1="196" y1="128" x2="196" y2="156" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#orphan-arrow)"/>
+        <line x1="196" y1="204" x2="196" y2="232" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#orphan-arrow)"/>
+        <line x1="572" y1="128" x2="572" y2="232" stroke="#2abc89" stroke-width="1.2" marker-end="url(#orphan-arrow-accent)"/>
+        <text x="40" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">부모가 끝나기 전</text>
+        <text x="416" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">부모가 끝난 뒤</text>
+        <rect x="580" y="172" width="56" height="16" rx="2" fill="#1d1f20"/>
+        <text x="584" y="184" fill="#2abc89" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">넘겨받음</text>
+        <rect x="108" y="80" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="108" y="80" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="101" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">1번 프로세스</text>
+        <text x="196" y="119" fill="#99a1af" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">처음 뜬 프로세스</text>
+        <rect x="108" y="156" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="108" y="156" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="177" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">부모</text>
+        <text x="196" y="195" fill="#99a1af" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">번호 120</text>
+        <rect x="108" y="232" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="108" y="232" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="196" y="253" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">자식</text>
+        <text x="196" y="271" fill="#99a1af" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">번호 121 · 부모 120</text>
+        <rect x="484" y="80" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="484" y="80" width="176" height="48" rx="6" fill="#2abc89" stroke="#2abc89" stroke-width="1" fill-opacity="0.10"/>
+        <text x="572" y="101" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">1번 프로세스</text>
+        <text x="572" y="119" fill="#2abc89" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">처음 뜬 프로세스</text>
+        <rect x="484" y="232" width="176" height="48" rx="6" fill="#1d1f20"/>
+        <rect x="484" y="232" width="176" height="48" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="572" y="253" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">자식</text>
+        <text x="572" y="271" fill="#99a1af" font-size="12" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">번호 121 · 부모 1</text>
+      </svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="768" height="256" viewBox="0 0 768 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="reaping-en-title reaping-en-desc" id="reaping-en-root">
+        <title id="reaping-en-title">The zygotes left after Chrome exits</title>
+        <desc id="reaping-en-desc">With node as PID 1 the two zygotes handed over each time Chrome exits pile up as zombies; with tini as PID 1 they are reaped at once and none remain.</desc>
+        <defs>
+      <style>#reaping-en-root { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #ededed; }
+      #reaping-en-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#reaping-en-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="reaping-en-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9c9c9"/></marker>
+          <marker id="reaping-en-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2abc89"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#1d1f20"/>
+        <line x1="224" y1="90" x2="288" y2="90" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#reaping-en-arrow)"/>
+        <line x1="472" y1="90" x2="536" y2="90" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#reaping-en-arrow)"/>
+        <line x1="224" y1="198" x2="288" y2="198" stroke="#c9c9c9" stroke-width="1.2" marker-end="url(#reaping-en-arrow)"/>
+        <line x1="472" y1="198" x2="536" y2="198" stroke="#2abc89" stroke-width="1.2" marker-end="url(#reaping-en-arrow-accent)"/>
+        <rect x="40" y="40" width="52" height="16" rx="2" fill="none" stroke="#3f4346" stroke-width="0.8"/>
+        <text x="66" y="51" fill="#c9c9c9" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.18em">BEFORE</text>
+        <text x="100" y="52" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">node as PID 1</text>
+        <rect x="40" y="148" width="44" height="16" rx="2" fill="none" stroke="#3f4346" stroke-width="0.8"/>
+        <text x="62" y="159" fill="#c9c9c9" font-size="8" font-weight="500" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.18em">AFTER</text>
+        <text x="92" y="160" fill="#ededed" font-size="12" font-weight="500" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif">tini as PID 1</text>
+        <rect x="228" y="70" width="56" height="12" rx="2" fill="#1d1f20"/>
+        <text x="256" y="79" fill="#c9c9c9" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">ORPHANED</text>
+        <rect x="472" y="70" width="64" height="12" rx="2" fill="#1d1f20"/>
+        <text x="504" y="79" fill="#c9c9c9" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">NOT REAPED</text>
+        <rect x="228" y="178" width="56" height="12" rx="2" fill="#1d1f20"/>
+        <text x="256" y="187" fill="#c9c9c9" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">ORPHANED</text>
+        <rect x="482" y="178" width="44" height="12" rx="2" fill="#1d1f20"/>
+        <text x="504" y="187" fill="#2abc89" font-size="8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">REAPED</text>
+        <rect x="40" y="64" width="184" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="40" y="64" width="184" height="52" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="132" y="88" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Chrome exits</text>
+        <text x="132" y="104" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">2 zygotes left</text>
+        <rect x="288" y="64" width="184" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="288" y="64" width="184" height="52" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="380" y="88" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">node</text>
+        <text x="380" y="104" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">PID 1 · app</text>
+        <rect x="536" y="64" width="184" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="536" y="64" width="184" height="52" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="628" y="88" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Zombies pile up</text>
+        <text x="628" y="104" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">+2 zombies per run</text>
+        <rect x="40" y="172" width="184" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="40" y="172" width="184" height="52" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="132" y="196" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Chrome exits</text>
+        <text x="132" y="212" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">2 zygotes left</text>
+        <rect x="288" y="172" width="184" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="288" y="172" width="184" height="52" rx="6" fill="#2abc89" stroke="#2abc89" stroke-width="1" fill-opacity="0.10"/>
+        <text x="380" y="196" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">tini</text>
+        <text x="380" y="212" fill="#2abc89" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">PID 1 · init</text>
+        <rect x="536" y="172" width="184" height="52" rx="6" fill="#1d1f20"/>
+        <rect x="536" y="172" width="184" height="52" rx="6" fill="#27292c" stroke="#ededed" stroke-width="1"/>
+        <text x="628" y="196" fill="#ededed" font-size="14" font-weight="600" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif" text-anchor="middle">Nothing left</text>
+        <text x="628" y="212" fill="#99a1af" font-size="9" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">0 zombies</text>
+      </svg>
